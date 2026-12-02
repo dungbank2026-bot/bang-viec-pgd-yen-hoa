@@ -5,226 +5,299 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Bảng việc PGD Yên Hòa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap">
 <style>
 :root{
-  --chinh:#8C1D28; --chinh-dam:#6B1520; --phu:#E8B32C; --phu-dam:#8A6410;
-  --xanh:#2E7D46; --nen-sang:#FBF9F5; --nen-phu:#F0EBE3;
-  --chu:#1C1A17; --chu-phu:#6E6A63; --ke:#DCD6CC;
-  --do:#B23A33; --cam:#B5771A; --luc:#2E7D46; --xam:#6E6A63;
-  --co-chu:16px;
+  --chinh:#8C1D28; --chinh-dam:#6B1520; --vang:#E8B32C;
+  --nen:#FBF9F5; --nen-phu:#F0EBE3; --nen-cot:#F3EFE8; --hong-nhat:#FDF3F4;
+  --chu:#1C1A17; --chu-2:#3D3A35; --chu-3:#5A5650; --chu-phu:#6E6A63;
+  --ke:#DCD6CC; --ke-nhat:#EDE8E0; --hong-dau:#F3DDE0;
+  --xong:#2E7D46; --xong-nen:#E6F2EA;
+  --tre:#B3261E; --tre-nen:#FBE7E5;
+  --sap:#8A5210; --sap-bar:#C77A1E; --sap-nen:#FBEFD9;
+  --lam:#2F5F7E; --lam-bar:#4A7C9B; --lam-nen:#E5EEF4;
+  --cho:#5A5650; --cho-bar:#6E6A63;
+  --tieu:Montserrat,Arial,sans-serif;
+  --co-chu:14px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
-  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
-  font-size:var(--co-chu); color:var(--chu); background:var(--nen-sang);
+  font-family:"Open Sans",Arial,sans-serif; font-size:var(--co-chu);
+  color:var(--chu); background:var(--nen); line-height:1.45;
   -webkit-text-size-adjust:100%;
 }
-h1,h2,h3{margin:0;font-weight:700;line-height:1.25}
+h1,h2,h3{margin:0;font-family:var(--tieu);font-weight:700;line-height:1.3}
+button{font-family:inherit;cursor:pointer}
+table{border-collapse:collapse;width:100%}
+th{font-weight:600;text-align:left}
+input,select{font-family:inherit;font-size:var(--co-chu)}
+a{color:var(--chinh)} a:hover{color:var(--chinh-dam)}
 
 /* ====== Cổng mật khẩu ====== */
 #cong{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
-.the-cong{
-  width:100%;max-width:430px;background:#fff;border:1px solid var(--ke);
-  border-radius:14px;padding:28px;box-shadow:0 10px 30px rgba(28,26,23,.08)
-}
-.dau-cong{text-align:center;margin-bottom:22px}
+.the-cong{width:100%;max-width:430px;background:#fff;border:1px solid var(--ke);
+  border-radius:12px;padding:28px;box-shadow:0 10px 30px rgba(28,26,23,.08)}
+.dau-cong{text-align:center;margin-bottom:20px}
 .dau-cong .vach{width:48px;height:4px;background:var(--chinh);margin:0 auto 14px;border-radius:2px}
-.dau-cong h1{font-size:1.3rem;color:var(--chinh-dam)}
-.dau-cong p{margin:6px 0 0;font-size:.85rem;color:var(--chu-phu)}
-label{display:block;font-size:.82rem;font-weight:600;color:var(--chu-phu);margin:14px 0 6px}
-input[type=text],input[type=password],select{
-  width:100%;padding:11px 12px;font-size:1rem;font-family:inherit;color:var(--chu);
-  background:#fff;border:1px solid var(--ke);border-radius:8px
-}
+.dau-cong .tren{font-size:11px;letter-spacing:.06em;color:var(--chu-phu);margin-bottom:6px}
+.dau-cong h1{font-size:21px;color:var(--chinh-dam)}
+label{display:block;font-size:12px;font-weight:600;color:var(--chu-phu);margin:14px 0 6px}
+#cong input[type=password],#cong select{width:100%;padding:11px 12px;font-size:15px;
+  color:var(--chu);background:#fff;border:1px solid var(--ke);border-radius:7px}
 input:focus,select:focus{outline:2px solid var(--chinh);outline-offset:1px;border-color:var(--chinh)}
-.hang-nho{display:flex;align-items:flex-start;gap:8px;margin-top:14px;font-size:.84rem;color:var(--chu-phu)}
+.hang-nho{display:flex;align-items:flex-start;gap:8px;margin-top:14px;font-size:12px;color:var(--chu-phu)}
 .hang-nho input{width:auto;margin-top:3px}
-button{
-  font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;
-  border-radius:8px;border:1px solid transparent;padding:10px 16px
-}
-.nut-chinh{width:100%;margin-top:18px;background:var(--chinh);color:#fff;padding:12px}
-.nut-chinh:hover{background:var(--chinh-dam)}
-.nut-chinh:disabled{background:var(--xam);cursor:wait}
-.loi{margin-top:14px;padding:10px 12px;border-radius:8px;background:#FBEAE8;
-  border:1px solid #E7BDB8;color:#8A2017;font-size:.86rem;display:none}
+.nut-mo{width:100%;margin-top:18px;background:var(--chinh);color:#fff;border:0;
+  border-radius:8px;min-height:46px;font-weight:600;font-size:15px}
+.nut-mo:hover{background:var(--chinh-dam)}
+.nut-mo:disabled{background:var(--chu-phu);cursor:wait}
+.loi{margin-top:14px;padding:10px 12px;border-radius:7px;background:var(--tre-nen);
+  border:1px solid #E3A29C;color:#8A2017;font-size:13px;display:none}
 .luu-y{margin-top:20px;padding-top:16px;border-top:1px solid var(--ke);
-  font-size:.76rem;color:var(--chu-phu);line-height:1.5}
+  font-size:12px;color:var(--chu-phu);line-height:1.55}
 
-/* ====== Bảng việc ====== */
+/* ====== Khung trang ====== */
 #bang{display:none}
-header.dau{
-  background:var(--chinh);color:#fff;padding:14px 20px;
-  display:flex;align-items:center;gap:16px;flex-wrap:wrap
-}
-header.dau .ten h1{font-size:1.05rem;letter-spacing:.2px}
-header.dau .ten p{margin:3px 0 0;font-size:.78rem;opacity:.85}
-header.dau .day{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-header.dau button{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3);
-  padding:8px 13px;font-size:.84rem}
-header.dau button:hover{background:rgba(255,255,255,.26)}
+header.dau{background:var(--chinh);color:var(--nen)}
+header.dau .trong{max-width:1360px;margin:0 auto;padding:20px 32px;display:flex;
+  flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+header.dau .tren{font-size:12px;letter-spacing:.06em;color:var(--hong-dau)}
+header.dau h1{font-size:24px;margin-top:2px}
+header.dau .phai{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header.dau .ngay{font-size:13px;color:var(--hong-dau)}
+.nut-vang{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;
+  border-radius:8px;background:var(--vang);color:var(--chu);font-weight:600;font-size:14px}
+.nut-vang:hover{background:#D9A523}
+.nut-vien-sang{min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.4);
+  border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:13px}
+.nut-vien-sang:hover{background:rgba(255,255,255,.24)}
 
-.vung{max-width:1400px;margin:0 auto;padding:20px}
+main.vung{max-width:1360px;margin:0 auto;padding:24px 32px 40px;
+  display:flex;flex-direction:column;gap:24px}
+.canh{background:var(--sap-nen);border:1px solid #E6D3A3;border-radius:8px;
+  padding:11px 15px;font-size:13px;color:#6B5312}
 
-.o-tong{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
-.o{background:#fff;border:1px solid var(--ke);border-left:5px solid var(--xam);
-  border-radius:10px;padding:14px 16px}
-.o .so{font-size:1.9rem;font-weight:700;line-height:1}
-.o .nhan{font-size:.78rem;color:var(--chu-phu);margin-top:5px;font-weight:600}
-.o.do{border-left-color:var(--do)} .o.do .so{color:var(--do)}
-.o.cam{border-left-color:var(--cam)} .o.cam .so{color:var(--cam)}
-.o.luc{border-left-color:var(--luc)} .o.luc .so{color:var(--luc)}
-.o.xanh{border-left-color:var(--chinh)} .o.xanh .so{color:var(--chinh-dam)}
-
-nav.the{display:flex;gap:4px;border-bottom:2px solid var(--ke);margin-bottom:18px;flex-wrap:wrap}
-nav.the button{
-  background:none;border:none;border-bottom:3px solid transparent;border-radius:0;
-  padding:11px 18px;color:var(--chu-phu);font-size:.95rem;margin-bottom:-2px
-}
+nav.the{display:flex;gap:4px;border-bottom:2px solid var(--ke);flex-wrap:wrap}
+nav.the button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;
+  padding:11px 18px;color:var(--chu-phu);font-size:15px;font-weight:600;margin-bottom:-2px}
 nav.the button.hoat{color:var(--chinh-dam);border-bottom-color:var(--chinh)}
 
-/* ====== Chọn dạng xem ====== */
-.hang-xem{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:13px}
-.nhom-nut{display:inline-flex;border:1px solid var(--ke);border-radius:9px;
-  overflow:hidden;background:#fff}
-.nhom-nut button{border:none;border-radius:0;background:#fff;color:var(--chu-phu);
-  padding:9px 17px;font-size:.88rem}
-.nhom-nut button + button{border-left:1px solid var(--ke)}
+section.lop{display:flex;flex-direction:column;gap:12px}
+.dau-lop{display:flex;justify-content:space-between;align-items:baseline;
+  flex-wrap:wrap;gap:8px}
+.dau-lop h2{font-size:20px;color:var(--chinh-dam)}
+.nut-nhe{min-height:44px;padding:0 14px;border:1px solid var(--ke);border-radius:8px;
+  background:#fff;color:var(--chu);font-size:13px}
+.nut-nhe:hover{background:var(--nen-phu)}
+
+/* ====== Ô đếm ====== */
+.o-tong{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.o{background:#fff;border:1px solid var(--ke);border-left:4px solid var(--chinh);
+  border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.o .nhan{font-size:13px;color:var(--chu-phu)}
+.o .so{font-family:var(--tieu);font-size:34px;font-weight:700;line-height:1}
+.o .lo{font-size:12px;color:var(--chu-phu)}
+
+/* ====== Thẻ cán bộ ====== */
+.luoi-cb{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.cb{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:10px;
+  text-align:left;color:var(--chu);font-size:14px;background:#fff;border:1px solid var(--ke)}
+.cb:hover{border-color:#C9ADB0}
+.cb.chon{background:var(--hong-nhat);border:2px solid var(--chinh);padding:15px}
+.cb .tren{display:flex;gap:12px;align-items:center}
+.anh{width:44px;height:44px;border-radius:50%;color:var(--nen);display:flex;
+  align-items:center;justify-content:center;font-family:var(--tieu);font-weight:700;
+  font-size:15px;flex-shrink:0}
+.cb .ten{font-weight:600;font-size:15px}
+.cb .vai{font-size:12px;color:var(--chu-phu)}
+.cb .hang{display:flex;justify-content:space-between;font-size:13px;color:var(--chu-phu)}
+.cb .hang b{color:var(--chu)}
+.thanh{height:8px;background:var(--nen-phu);border-radius:4px;overflow:hidden}
+.thanh i{display:block;height:100%;border-radius:4px;background:var(--xong);transition:width .3s}
+.cb .chips{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+.ch{padding:2px 8px;border-radius:10px;white-space:nowrap}
+.ch-lam{background:var(--lam-nen);color:var(--lam)}
+.ch-sap{background:var(--sap-nen);color:var(--sap)}
+.ch-tre{background:var(--tre-nen);color:var(--tre)}
+
+/* ====== Khung bảng công việc ====== */
+.khung{background:#fff;border:1px solid var(--ke);border-radius:10px;
+  display:flex;flex-direction:column}
+.khung > .dinh{padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;
+  justify-content:space-between;align-items:center;border-bottom:1px solid var(--ke)}
+.khung > .dinh h2{font-size:20px;color:var(--chinh-dam)}
+.khung > .dinh .pham-vi{font-size:13px;color:var(--chu-phu);margin-top:2px}
+.nhom-nut{display:flex;border:1px solid var(--ke);border-radius:8px;overflow:hidden}
+.nhom-nut button{min-height:44px;padding:0 16px;border:0;font-size:13px;
+  background:#fff;color:var(--chu)}
 .nhom-nut button:hover{background:var(--nen-phu)}
-.nhom-nut button.hoat{background:var(--chinh);color:#fff}
-.hang-xem .xep{display:flex;align-items:center;gap:9px}
-.hang-xem .xep label{margin:0;white-space:nowrap}
-.hang-xem .xep select{padding:8px 10px;font-size:.88rem;width:auto}
+.nhom-nut button.hoat{background:var(--chinh);color:var(--nen);font-weight:600}
+.nhom-nut button.hoat:hover{background:var(--chinh-dam)}
 
-.loc{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:flex-end}
-.loc > div{flex:1 1 170px;min-width:140px}
-.loc label{margin:0 0 5px}
-.loc select,.loc input{padding:9px 10px;font-size:.9rem}
+.than-khung{padding:20px;display:flex;flex-direction:column;gap:20px}
+.doi{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:20px}
+.hop{border:1px solid var(--ke);border-radius:10px;padding:16px;
+  display:flex;flex-direction:column;gap:14px}
+.hop h3{font-size:16px}
+.chu-giai{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--chu-2)}
+.chu-giai span.m{display:flex;align-items:center;gap:4px}
+.chu-giai i{width:10px;height:10px;border-radius:2px;display:block}
 
-.dong-dem{font-size:.8rem;color:var(--chu-phu);margin-bottom:10px}
+.hang-chong{display:grid;grid-template-columns:150px minmax(0,1fr) 78px;gap:10px;align-items:center}
+.hang-chong .ten{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chong{display:flex;height:22px;background:var(--nen-phu);border-radius:4px;overflow:hidden;gap:2px}
+.chong div{font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.hang-chong .cuoi{font-size:12px;color:var(--chu-phu);text-align:right}
+
+.hang-lich{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ke-nhat)}
+.hang-lich:last-child{border-bottom:0}
+.o-ngay{width:52px;flex-shrink:0;text-align:center;border-radius:6px;padding:4px 0}
+.o-ngay .t{font-size:11px}
+.o-ngay .n{font-family:var(--tieu);font-weight:700;font-size:15px}
+.hang-lich .giua{flex:1;min-width:0}
+.hang-lich .giua .t{font-size:13px;font-weight:600}
+.hang-lich .giua .p{font-size:12px;color:var(--chu-phu)}
+.hang-lich .lo{font-size:12px;font-weight:600;white-space:nowrap}
+
+.hop-xl{border:1px solid var(--ke);border-radius:10px;overflow:hidden}
+.hop-xl > .dinh{padding:14px 16px;display:flex;justify-content:space-between;
+  align-items:baseline;flex-wrap:wrap;gap:8px;background:var(--hong-nhat)}
+.hop-xl > .dinh h3{font-size:16px;color:var(--chinh-dam)}
+.hop-xl > .dinh .lo{font-size:12px;color:var(--chu-phu)}
+.cuon-ngang{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.hang-mang{display:grid;grid-template-columns:150px minmax(0,1fr) 108px;gap:10px;align-items:center}
+.hang-mang .ten{font-size:13px}
+.hai-mau{height:14px;background:var(--nen-phu);border-radius:3px;overflow:hidden;display:flex}
+.hai-mau i{display:block;height:14px}
+.hang-mang .cuoi{font-size:12px;color:var(--chu-phu);text-align:right}
 
 /* ====== Kanban ====== */
-.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(258px,1fr);
-  gap:12px;align-items:start;overflow-x:auto;padding-bottom:10px}
-.cot{background:var(--nen-phu);border:1px solid var(--ke);border-radius:12px;
-  display:flex;flex-direction:column}
-.cot > .dinh{display:flex;align-items:center;gap:9px;padding:11px 13px;background:#fff;
-  border-bottom:1px solid var(--ke);border-top:4px solid var(--xam);border-radius:11px 11px 0 0}
-.cot > .dinh h3{font-size:.85em;text-transform:uppercase;letter-spacing:.4px;
-  color:var(--chu-phu);line-height:1.3}
-.cot > .dinh .dem{margin-left:auto;background:var(--nen-phu);border-radius:999px;
-  padding:2px 10px;font-size:.8em;font-weight:700;color:var(--chu-phu);
-  font-variant-numeric:tabular-nums}
-.cot.do > .dinh{border-top-color:var(--do)}
-.cot.do > .dinh h3{color:#8A2017}
-.cot.do > .dinh .dem{background:#FBEAE8;color:#8A2017}
-.cot.cam > .dinh{border-top-color:var(--phu-dam)}
-.cot.cam > .dinh h3{color:var(--phu-dam)}
-.cot.luc > .dinh{border-top-color:var(--luc)}
-.cot.luc > .dinh h3{color:#1F5C33}
-.cot.xanh > .dinh{border-top-color:var(--chinh)}
-.cot.xanh > .dinh h3{color:var(--chinh-dam)}
-.cot > .than{padding:10px;display:flex;flex-direction:column;gap:9px}
+.vung-kanban{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:16px 20px 20px}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;
+  min-width:1240px;align-items:start}
+.cot{background:var(--nen-cot);border-radius:10px;padding:12px;
+  display:flex;flex-direction:column;gap:10px;min-height:240px}
+.cot .dinh{display:flex;align-items:center;gap:8px}
+.cot .dinh i{width:10px;height:10px;border-radius:50%;flex-shrink:0;display:block}
+.cot .dinh h3{font-size:14px;flex:1}
+.cot .dinh .dem{min-width:24px;padding:2px 8px;border-radius:10px;background:#fff;
+  border:1px solid var(--ke);font-size:12px;font-weight:600;text-align:center}
+.cot .goi{font-size:12px;color:var(--chu-phu);margin-top:-4px}
+.cot-trong{font-size:12px;color:var(--chu-phu);text-align:center;padding:16px 0;
+  border:1px dashed var(--ke);border-radius:8px}
 
-.the-viec{background:#fff;border:1px solid var(--ke);border-left:4px solid var(--xam);
-  border-radius:9px;padding:11px 12px;box-shadow:0 1px 2px rgba(28,26,23,.05)}
-.the-viec.l-do{border-left-color:var(--do)}
-.the-viec.l-cam{border-left-color:var(--cam)}
-.the-viec.l-luc{border-left-color:var(--luc)}
-.the-viec.l-xanh{border-left-color:var(--chinh)}
-.the-viec .tieu{font-weight:600;line-height:1.38;font-size:.95em}
-.the-viec.l-luc .tieu{text-decoration:line-through;color:var(--chu-phu)}
-.the-viec .gc{margin-top:5px;font-size:.82em;color:var(--chu-phu);line-height:1.45;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.the-viec .chan-the{display:flex;flex-wrap:wrap;gap:6px;align-items:center;
-  margin-top:9px;padding-top:9px;border-top:1px dashed var(--ke);font-size:.8em}
-.vien{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--nen-phu);
-  color:var(--chu-phu);font-weight:600;white-space:nowrap;font-size:1em}
-.vien.ng{background:#EFEAF5;color:#4A3B63}
-.vien.han{font-variant-numeric:tabular-nums}
-.vien.han.do{background:#FBEAE8;color:#8A2017}
-.vien.han.cam{background:#FDF1D8;color:var(--phu-dam)}
-.cot-trong{padding:16px 12px;text-align:center;color:var(--chu-phu);
-  font-size:.82em;font-style:italic}
+.viec{background:#fff;border:1px solid var(--ke);border-radius:8px;padding:12px;
+  display:flex;flex-direction:column;gap:8px}
+.viec.tre{border-color:#E3A29C}
+.viec .tren{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.the-loai{padding:2px 8px;border-radius:4px;background:var(--nen-phu);color:var(--chu-2);
+  font-size:11px;font-weight:600}
+.co{padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap}
+.co-tre{background:var(--tre-nen);color:var(--tre)}
+.co-sap{background:var(--sap-nen);color:var(--sap)}
+.co-gap{background:var(--tre-nen);color:var(--tre)}
+.viec .tieu{font-weight:600;font-size:14px;line-height:1.35}
+.viec.da-xong .tieu{text-decoration:line-through;color:var(--chu-phu)}
+.viec .gc{font-size:12px;color:var(--chu-3);background:var(--nen);border-radius:6px;
+  padding:6px 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.viec .td{display:flex;align-items:center;gap:8px}
+.viec .td .thanh{flex:1;height:6px}
+.viec .td .thanh i{border-radius:3px}
+.viec .td .so{font-size:12px;font-weight:600;width:38px;text-align:right}
+.viec .chan{display:flex;justify-content:space-between;align-items:center;gap:8px;
+  border-top:1px solid var(--ke-nhat);padding-top:8px}
+.viec .ai{display:flex;align-items:center;gap:6px;min-width:0}
+.anh-nho{width:26px;height:26px;border-radius:50%;color:var(--nen);font-size:10px;
+  font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-family:var(--tieu)}
+.viec .ai span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viec .han{font-size:12px;text-align:right;white-space:nowrap}
+.viec .han b{display:block;font-weight:600}
+.theo-doi{font-size:12px;color:var(--chu-phu)}
 
-table{width:100%;border-collapse:collapse;background:#fff;
-  border:1px solid var(--ke);border-radius:10px;overflow:hidden}
-caption{text-align:left;font-size:.8rem;color:var(--chu-phu);padding:0 0 8px}
-th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--ke);vertical-align:top}
-th{background:var(--nen-phu);font-size:.78rem;text-transform:uppercase;
-  letter-spacing:.4px;color:var(--chu-phu);white-space:nowrap}
-tbody tr:last-child td{border-bottom:none}
-tbody tr.qua-han{background:#FDF4F3}
-tbody tr.sap-han{background:#FDF8EC}
-tbody tr.da-xong td.viec{text-decoration:line-through;color:var(--chu-phu)}
-td.viec{font-weight:600;max-width:560px}
-td.viec .gc{display:block;font-weight:400;font-size:.84rem;color:var(--chu-phu);
-  margin-top:4px;text-decoration:none}
-td.han{white-space:nowrap;font-variant-numeric:tabular-nums}
-.con{display:block;font-size:.8rem;margin-top:3px;font-weight:700}
-.con.do{color:var(--do)} .con.cam{color:var(--cam)} .con.xam{color:var(--chu-phu)}
+/* ====== Danh sách ====== */
+.hang-loc{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px;align-items:center;
+  border-bottom:1px solid var(--ke)}
+.vien-tron{min-height:44px;padding:0 14px;border-radius:22px;font-size:13px;
+  background:#fff;color:var(--chu);border:1px solid var(--ke)}
+.vien-tron:hover{background:var(--nen-phu)}
+.vien-tron.chon{background:var(--chinh);color:var(--nen);border-color:var(--chinh);font-weight:600}
+.hang-loc .tim{margin-left:auto;display:flex;gap:8px;align-items:center}
+.hang-loc .tim input,.hang-loc .tim select{min-height:44px;padding:0 10px;
+  border:1px solid var(--ke);border-radius:8px;font-size:13px;background:#fff}
+#ds-bang table{min-width:1160px}
+#ds-bang thead tr{background:var(--chinh);color:var(--nen);font-size:13px}
+#ds-bang th{padding:10px 12px;white-space:nowrap}
+#ds-bang td{padding:12px;vertical-align:top;font-size:13px}
+#ds-bang tbody tr{border-bottom:1px solid var(--ke-nhat)}
+#ds-bang tbody tr.tre{background:#FFFAF9}
+#ds-bang .tt{color:var(--chu-phu)}
+#ds-bang .tieu{font-weight:600;font-size:14px}
+#ds-bang .phu{font-size:12px;color:var(--chu-phu)}
+.nhan{display:inline-block;padding:4px 10px;border-radius:12px;font-size:12px;
+  font-weight:600;white-space:nowrap}
+.n-xong{color:var(--xong);background:var(--xong-nen)}
+.n-tre{color:var(--tre);background:var(--tre-nen)}
+.n-sap{color:var(--sap);background:var(--sap-nen)}
+.n-lam{color:var(--lam);background:var(--lam-nen)}
+.n-cho{color:var(--cho);background:var(--nen-phu)}
 
-.nhan-tt{display:inline-block;padding:3px 10px;border-radius:999px;
-  font-size:.75rem;font-weight:700;white-space:nowrap}
-.the-viec .nhan-tt{font-size:1em;padding:3px 9px}
-.tt-xong{background:#E4F1E8;color:#1F5C33}
-.tt-dang-lam{background:#FDF1D8;color:var(--phu-dam)}
-.tt-qua-han{background:#FBEAE8;color:#8A2017}
-.tt-cho{background:var(--nen-phu);color:var(--chu-phu)}
-.co-gap{display:inline-block;width:8px;height:8px;border-radius:50%;
-  background:var(--do);margin-right:7px;vertical-align:middle}
-
-.the-ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px}
-.ct{background:#fff;border:1px solid var(--ke);border-radius:10px;padding:16px}
-.ct h3{font-size:.92rem;margin-bottom:12px}
+/* ====== Chỉ tiêu khoán ====== */
+.luoi-ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px}
+.ct{background:#fff;border:1px solid var(--ke);border-radius:10px;padding:16px;
+  display:flex;flex-direction:column;gap:8px}
+.ct h3{font-size:15px}
 .ct .cap{display:flex;justify-content:space-between;align-items:baseline;
-  font-size:.82rem;color:var(--chu-phu);margin-bottom:7px}
-.ct .cap b{display:block;font-size:1.25rem;color:var(--chu);font-variant-numeric:tabular-nums}
-.thanh{height:10px;background:var(--nen-phu);border-radius:999px;overflow:hidden}
-.thanh i{display:block;height:100%;border-radius:999px;background:var(--luc);transition:width .4s}
-.thanh i.cam{background:var(--phu-dam)} .thanh i.do{background:var(--do)}
-.ct .dat{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:.8rem}
-.ct .dat b{font-size:1rem;white-space:nowrap}
-.ct .gc{margin-top:9px;font-size:.78rem;color:var(--chu-phu);font-style:italic}
+  font-size:13px;color:var(--chu-phu)}
+.ct .cap b{display:block;font-family:var(--tieu);font-size:24px;color:var(--chu);
+  font-variant-numeric:tabular-nums}
+.ct .dat{display:flex;justify-content:space-between;gap:10px;font-size:12px}
+.ct .dat b{font-size:15px;white-space:nowrap}
+.ct .gc{font-size:12px;color:var(--chu-phu);font-style:italic}
+.bang-tron{background:#fff;border:1px solid var(--ke);border-radius:10px;overflow:hidden}
+.bang-tron th{background:var(--nen-phu);font-size:12px;letter-spacing:.3px;
+  color:var(--chu-phu);padding:10px 12px;text-transform:uppercase}
+.bang-tron td{padding:11px 12px;border-top:1px solid var(--ke-nhat);font-size:13px}
 
 .trong{background:#fff;border:1px dashed var(--ke);border-radius:10px;
-  padding:34px;text-align:center;color:var(--chu-phu);font-size:.92rem}
-footer.chan{max-width:1400px;margin:0 auto;padding:10px 20px 34px;
-  font-size:.76rem;color:var(--chu-phu);line-height:1.6}
-.canh{background:#FDF8EC;border:1px solid #E6D3A3;border-radius:8px;
-  padding:11px 14px;font-size:.82rem;margin-bottom:18px;color:#6B5312}
+  padding:34px;text-align:center;color:var(--chu-phu);font-size:14px}
+.chu-cuoi{font-size:12px;color:var(--chu-phu);line-height:1.6}
+footer.chan{max-width:1360px;margin:0 auto;padding:0 32px 34px;
+  font-size:12px;color:var(--chu-phu);line-height:1.6}
 
-/* ====== Chế độ trình chiếu ====== */
-body.chieu{--co-chu:21px}
-body.chieu .loc,body.chieu .hang-xem,body.chieu footer.chan,body.chieu nav.the,
-body.chieu .dong-dem{display:none}
-body.chieu header.dau .day button.an-khi-chieu{display:none}
-body.chieu .vung{max-width:none;padding:22px 30px}
-body.chieu th,body.chieu td{padding:13px 16px}
-body.chieu td.viec{max-width:none}
-body.chieu .o .so{font-size:2.7rem}
-body.chieu h2.tieu-chieu{display:block;font-size:1.3rem;color:var(--chinh-dam);margin-bottom:14px}
-body.chieu .kanban{grid-auto-columns:minmax(300px,1fr);gap:14px}
-body.chieu .the-viec .gc{-webkit-line-clamp:3}
-h2.tieu-chieu{display:none}
-@media print{header.dau .day,.loc,.hang-xem,nav.the{display:none}}
-#vung-viec.xem-bang,#vung-ct-canbo{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* ====== Trình chiếu ====== */
+body.chieu{--co-chu:19px}
+body.chieu nav.the,body.chieu .hang-loc,body.chieu footer.chan,
+body.chieu .an-khi-chieu,body.chieu .chu-cuoi{display:none}
+body.chieu main.vung{max-width:none;padding:22px 30px}
+body.chieu header.dau .trong{max-width:none}
+body.chieu .o .so{font-size:46px}
+body.chieu .kanban{grid-template-columns:repeat(5,minmax(0,1fr));min-width:0;gap:16px}
+body.chieu .viec .gc{-webkit-line-clamp:2}
+body.chieu .vung-kanban{overflow-x:visible}
+body.chieu h1{font-size:30px}
+@media print{header.dau .phai,.hang-loc,nav.the,.nhom-nut{display:none}}
+
+@media (max-width:900px){
+  .doi{grid-template-columns:1fr}
+  .hang-chong,.hang-mang{grid-template-columns:110px minmax(0,1fr)}
+  .hang-chong .cuoi,.hang-mang .cuoi{grid-column:2;text-align:left}
+}
 @media (max-width:760px){
-  .vung{padding:14px}
-  th,td{padding:9px 10px;font-size:.9rem}
-  td.viec{max-width:none;min-width:190px}
-  header.dau{padding:12px 14px}
-  .o .so{font-size:1.6rem}
-  /* Điện thoại: cột kanban xếp dọc, cuộn theo chiều dài trang cho dễ lướt */
-  .kanban{grid-auto-flow:row;grid-auto-columns:auto;overflow-x:visible}
-  .cot > .dinh{position:sticky;top:0;z-index:2}
-  /* Bảng: bỏ cột Mảng việc và TT cho đỡ tràn ngang */
-  #vung-viec th:nth-child(6),#vung-viec td:nth-child(6){display:none}
-  #vung-viec th:nth-child(1),#vung-viec td:nth-child(1){display:none}
-  #vung-viec th:nth-child(3),#vung-viec td:nth-child(3){width:auto;min-width:112px}
-  #vung-viec th:nth-child(4),#vung-viec td:nth-child(4){width:auto;min-width:104px}
-  #vung-viec th:nth-child(5),#vung-viec td:nth-child(5){width:auto;min-width:86px}
+  main.vung{padding:16px 14px 30px}
+  header.dau .trong{padding:14px}
+  header.dau h1{font-size:19px}
+  .o .so{font-size:27px}
+  .khung > .dinh,.than-khung,.vung-kanban{padding:14px}
+  .kanban{grid-template-columns:1fr;min-width:0}
+  .cot{min-height:0}
+  .hang-loc{padding:12px 14px}
+  .hang-loc .tim{margin-left:0;width:100%}
+  .hang-loc .tim input{flex:1}
 }
 </style>
 </head>
@@ -235,8 +308,8 @@ h2.tieu-chieu{display:none}
   <div class="the-cong">
     <div class="dau-cong">
       <div class="vach"></div>
-      <h1>Bảng việc &amp; tiến độ</h1>
-      <p>Phòng giao dịch Yên Hòa — Agribank Chi nhánh Trung Yên</p>
+      <div class="tren">AGRIBANK CHI NHÁNH TRUNG YÊN · PHÒNG GIAO DỊCH YÊN HÒA</div>
+      <h1>Bảng theo dõi giao việc</h1>
     </div>
 
     <label for="vai">Truy cập với vai</label>
@@ -255,7 +328,7 @@ h2.tieu-chieu{display:none}
         trên máy trình chiếu trong phòng, không bật trên điện thoại riêng</label>
     </div>
 
-    <button class="nut-chinh" id="nut-mo">Mở bảng việc</button>
+    <button class="nut-mo" id="nut-mo">Mở bảng việc</button>
     <div class="loi" id="loi"></div>
 
     <div class="luu-y">
@@ -268,79 +341,70 @@ h2.tieu-chieu{display:none}
 <!-- ============ BẢNG VIỆC ============ -->
 <div id="bang">
   <header class="dau">
-    <div class="ten">
-      <h1 id="ten-dv">Bảng việc Phòng giao dịch Yên Hòa</h1>
-      <p id="dong-cap-nhat"></p>
-    </div>
-    <div class="day">
-      <button id="nut-chieu">Trình chiếu</button>
-      <button id="nut-tai" class="an-khi-chieu">Làm mới</button>
-      <button id="nut-dong" class="an-khi-chieu">Đóng</button>
+    <div class="trong">
+      <div>
+        <div class="tren">AGRIBANK CHI NHÁNH TRUNG YÊN · PHÒNG GIAO DỊCH YÊN HÒA</div>
+        <h1 id="ten-dv">Bảng theo dõi giao việc</h1>
+      </div>
+      <div class="phai">
+        <div class="ngay" id="dong-cap-nhat"></div>
+        <button class="nut-vang" id="nut-chieu">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H2zM6 14h4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg>
+          Trình chiếu</button>
+        <button class="nut-vien-sang an-khi-chieu" id="nut-tai">Làm mới</button>
+        <button class="nut-vien-sang an-khi-chieu" id="nut-dong">Đóng</button>
+      </div>
     </div>
   </header>
 
-  <div class="vung">
+  <main class="vung">
     <div class="canh" id="canh-so-lieu" style="display:none"></div>
-    <div class="o-tong" id="o-tong"></div>
 
     <nav class="the">
       <button data-the="viec" class="hoat">Đầu việc &amp; hạn</button>
       <button data-the="chitieu">Chỉ tiêu khoán</button>
     </nav>
 
-    <section id="the-viec">
-      <h2 class="tieu-chieu">Đầu việc và hạn hoàn thành</h2>
+    <!-- ---------- THẺ ĐẦU VIỆC ---------- -->
+    <div id="the-viec" style="display:flex;flex-direction:column;gap:24px">
 
-      <div class="hang-xem">
-        <div class="nhom-nut" id="nhom-xem">
-          <button data-xem="kanban" class="hoat">Kanban</button>
-          <button data-xem="bang">Bảng</button>
-        </div>
-        <div class="xep" id="hop-cot">
-          <label for="loc-cot">Xếp cột theo</label>
-          <select id="loc-cot">
-            <option value="trang_thai">Trạng thái</option>
-            <option value="nguoi">Người phụ trách</option>
-            <option value="nhom">Mảng việc</option>
-          </select>
-        </div>
-      </div>
+      <section class="o-tong" id="o-tong"></section>
 
-      <div class="loc">
-        <div>
-          <label for="loc-nguoi">Người phụ trách</label>
-          <select id="loc-nguoi"><option value="">Tất cả</option></select>
+      <section class="lop">
+        <div class="dau-lop">
+          <h2>Tiến độ theo cán bộ</h2>
+          <button class="nut-nhe an-khi-chieu" id="nut-bo-loc">Xem tất cả cán bộ</button>
         </div>
-        <div>
-          <label for="loc-nhom">Mảng việc</label>
-          <select id="loc-nhom"><option value="">Tất cả</option></select>
-        </div>
-        <div>
-          <label for="loc-tt">Trạng thái</label>
-          <select id="loc-tt">
-            <option value="chua">Chưa xong</option>
-            <option value="">Tất cả</option>
-            <option value="qua-han">Quá hạn</option>
-            <option value="dang-lam">Đang làm</option>
-            <option value="cho">Chờ</option>
-            <option value="xong">Đã xong</option>
-          </select>
-        </div>
-        <div>
-          <label for="loc-tim">Tìm</label>
-          <input type="text" id="loc-tim" placeholder="Từ khóa trong tên việc">
-        </div>
-      </div>
-      <div class="dong-dem" id="dong-dem"></div>
-      <div id="vung-viec"></div>
-    </section>
+        <div class="luoi-cb" id="luoi-cb"></div>
+      </section>
 
-    <section id="the-chitieu" style="display:none">
-      <h2 class="tieu-chieu">Chỉ tiêu khoán và tiến độ thực hiện</h2>
-      <div id="vung-chitieu"></div>
+      <section class="khung">
+        <div class="dinh">
+          <div>
+            <h2>Bảng công việc</h2>
+            <div class="pham-vi" id="pham-vi"></div>
+          </div>
+          <div class="nhom-nut an-khi-chieu" role="group" aria-label="Chế độ xem" id="nhom-xem">
+            <button data-xem="dieu-hanh">Điều hành</button>
+            <button data-xem="kanban" class="hoat">Kanban</button>
+            <button data-xem="danh-sach">Danh sách</button>
+          </div>
+        </div>
+        <div id="than-xem"></div>
+      </section>
+
+      <div class="chu-cuoi" id="chu-cuoi"></div>
+    </div>
+
+    <!-- ---------- THẺ CHỈ TIÊU ---------- -->
+    <div id="the-chitieu" style="display:none;flex-direction:column;gap:20px">
+      <section class="lop">
+        <div class="dau-lop"><h2>Chỉ tiêu khoán và tiến độ thực hiện</h2></div>
+        <div id="vung-chitieu"></div>
+      </section>
       <div id="vung-ct-canbo"></div>
-    </section>
-  </div>
+    </div>
+  </main>
 
   <footer class="chan">
     <div id="chan-nguon"></div>
@@ -356,13 +420,15 @@ h2.tieu-chieu{display:none}
   var TEP = 'du-lieu.enc.json';
   var KHOA_NHO = 'bangviec.pgdyenhoa.phien';
   var KHOA_XEM = 'bangviec.pgdyenhoa.xem';
+  var SAP_NGAY = 7;   /* "sắp đến hạn" = còn tối đa bấy nhiêu ngày */
+  var LICH_NGAY = 10; /* lịch đến hạn bao nhiêu ngày tới */
+
   var DL = null, VAI = 'canbo', MK = null;
   var dangChieu = false, hcChuyen = null, hcTai = null, theHienTai = 'viec';
-  var XEM = 'kanban', COT = 'trang_thai';
+  var XEM = 'kanban', LOC_NGUOI = null, LOC_TT = 'tat-ca', LOC_NHOM = '', LOC_TIM = '';
 
   function $(s) { return document.querySelector(s); }
-
-  function hoaHtml(s) {
+  function hoa(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       if (c === '&') return '&amp;';
       if (c === '<') return '&lt;';
@@ -382,12 +448,12 @@ h2.tieu-chieu{display:none}
   }
   function ngayVn(s) {
     var d = docNgay(s);
-    if (!d) return s ? hoaHtml(s) : '—';
+    if (!d) return s ? hoa(s) : '—';
     return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
   }
   function ngayNgan(s) {
     var d = docNgay(s);
-    if (!d) return s ? hoaHtml(s) : '';
+    if (!d) return s ? hoa(s) : '—';
     return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2);
   }
   function soNgay(s) {
@@ -400,12 +466,13 @@ h2.tieu-chieu{display:none}
     var le = Math.round(x) === x ? 0 : (Math.abs(x) < 100 ? 2 : 1);
     return x.toLocaleString('vi-VN', { minimumFractionDigits: le, maximumFractionDigits: le });
   }
-
   function baoLoi(t) {
     var e = $('#loi');
     e.textContent = t || '';
     e.style.display = t ? 'block' : 'none';
   }
+
+  /* ---------- mở, tải lại ---------- */
 
   function mo() {
     var mk = $('#mk').value;
@@ -453,77 +520,99 @@ h2.tieu-chieu{display:none}
       .catch(function () {});
   }
 
-  function ve() { veDau(); veTong(); veViec(); veChiTieu(); }
+  /* ---------- giai đoạn xử lý và tình trạng hạn ----------
+     Theo mẫu: GIAI ĐOẠN là vị trí trong luồng xử lý (cột kanban),
+     TÌNH TRẠNG là sức khỏe về hạn (màu thẻ, nhãn). Một việc có thể vừa
+     "đang thực hiện" vừa "quá hạn" — không ép vào một cột như trước. */
 
-  function veDau() {
-    $('#ten-dv').textContent = DL.don_vi || 'Bảng việc Phòng giao dịch Yên Hòa';
-    $('#dong-cap-nhat').textContent = 'Cập nhật ' + ngayVn(DL.cap_nhat) +
-      (VAI === 'lanhdao' ? ' · Vai: Ban lãnh đạo' : ' · Vai: Cán bộ');
-    var c = $('#canh-so-lieu');
-    if (DL.ghi_chu_so_lieu) {
-      c.innerHTML = '<b>Lưu ý số liệu:</b> ' + hoaHtml(DL.ghi_chu_so_lieu);
-      c.style.display = 'block';
-    } else {
-      c.style.display = 'none';
-    }
-    $('#chan-nguon').innerHTML = DL.nguon ? 'Nguồn: ' + hoaHtml(DL.nguon) : '';
+  var GIAI_DOAN = [
+    ['cho', 'Chưa bắt đầu', '#6E6A63', 'Đã giao, chưa triển khai'],
+    ['dang-lam', 'Đang thực hiện', '#4A7C9B', 'Đang xử lý theo kế hoạch'],
+    ['vuong', 'Vướng mắc, chờ bổ sung', '#C77A1E', 'Chờ khách hàng hoặc bên ngoài'],
+    ['kiem-soat', 'Chờ kiểm soát', '#A85A3C', 'Cán bộ báo xong, chờ kiểm tra'],
+    ['xong', 'Hoàn thành', '#2E7D46', 'Đã kiểm soát, đóng việc']
+  ];
+  var TEN_GD = {};
+  GIAI_DOAN.forEach(function (g) { TEN_GD[g[0]] = g[1]; });
+
+  function giaiDoan(v) {
+    var g = v.trang_thai || 'dang-lam';
+    return TEN_GD[g] ? g : 'dang-lam';
   }
 
-  function trangThai(v) {
-    if (v.trang_thai === 'xong') return 'xong';
-    var n = soNgay(v.han);
-    if (n !== null && n < 0) return 'qua-han';
-    return v.trang_thai === 'cho' ? 'cho' : 'dang-lam';
-  }
-
-  var NHAN = {
-    'qua-han': ['tt-qua-han', 'Quá hạn'],
-    'dang-lam': ['tt-dang-lam', 'Đang làm'],
-    'cho': ['tt-cho', 'Chờ'],
-    'xong': ['tt-xong', 'Đã xong']
+  var TT = {
+    xong: { ten: 'Hoàn thành', lop: 'n-xong', bar: '#2E7D46', chu: '#2E7D46' },
+    tre:  { ten: 'Quá hạn', lop: 'n-tre', bar: '#B3261E', chu: '#B3261E' },
+    sap:  { ten: 'Sắp đến hạn', lop: 'n-sap', bar: '#C77A1E', chu: '#8A5210' },
+    lam:  { ten: 'Đang thực hiện', lop: 'n-lam', bar: '#4A7C9B', chu: '#2F5F7E' },
+    cho:  { ten: 'Chưa bắt đầu', lop: 'n-cho', bar: '#6E6A63', chu: '#5A5650' }
   };
 
-  function veTong() {
-    var ds = DL.dau_viec || [];
-    var qh = 0, sap = 0, dang = 0, xong = 0;
-    ds.forEach(function (v) {
-      var tt = trangThai(v);
-      if (tt === 'xong') { xong++; return; }
-      if (tt === 'qua-han') { qh++; return; }
-      dang++;
-      var n = soNgay(v.han);
-      if (n !== null && n >= 0 && n <= 7) sap++;
+  function tinhTrang(v) {
+    if (giaiDoan(v) === 'xong') return 'xong';
+    var n = soNgay(v.han);
+    if (n !== null && n < 0) return 'tre';
+    if (n !== null && n <= SAP_NGAY) return 'sap';
+    return giaiDoan(v) === 'cho' ? 'cho' : 'lam';
+  }
+
+  function tienDo(v) {
+    if (giaiDoan(v) === 'xong') return 100;
+    var x = v.tien_do;
+    if (x === '' || x === null || x === undefined || isNaN(Number(x))) return null;
+    return Math.max(0, Math.min(100, Number(x)));
+  }
+
+  function loHan(v) {
+    var tt = tinhTrang(v), n = soNgay(v.han);
+    if (tt === 'xong' || n === null) return '';
+    if (n < 0) return 'Trễ ' + Math.abs(n) + ' ngày';
+    if (n === 0) return 'Hạn hôm nay';
+    return 'Còn ' + n + ' ngày';
+  }
+
+  /* ---------- cán bộ ---------- */
+
+  var MAU_ANH = ['#6B1520', '#2E7D46', '#4A7C9B', '#A85A3C', '#8A6410', '#5B4A7C', '#2F5F7E'];
+
+  function chuDau(ten) {
+    var t = String(ten || '').trim().split(/\s+/);
+    if (!t.length || !t[0]) return '?';
+    if (t.length === 1) return t[0].slice(0, 2).toUpperCase();
+    return (t[0].charAt(0) + t[t.length - 1].charAt(0)).toUpperCase();
+  }
+  function mauAnh(ten) {
+    var s = String(ten || ''), n = 0;
+    for (var i = 0; i < s.length; i++) n = (n * 31 + s.charCodeAt(i)) % 100003;
+    return MAU_ANH[n % MAU_ANH.length];
+  }
+  function chucDanh(ten) {
+    var ds = DL.can_bo || [];
+    for (var i = 0; i < ds.length; i++) {
+      if ((ds[i].ten || '').trim() === ten) return (ds[i].chuc_danh || '').trim();
+    }
+    return '';
+  }
+  function tenNgan(ten) {
+    var t = String(ten || '').trim().split(/\s+/);
+    return t.length > 2 ? t[0] + ' ' + t[t.length - 1] : ten;
+  }
+  function dsCanBo() {
+    var ra = [];
+    (DL.dau_viec || []).forEach(function (v) {
+      var n = (v.nguoi || '').trim();
+      if (n && ra.indexOf(n) < 0) ra.push(n);
     });
-    function o(m, s, n) {
-      return '<div class="o ' + m + '"><div class="so">' + s + '</div><div class="nhan">' + n + '</div></div>';
-    }
-    $('#o-tong').innerHTML = o('do', qh, 'Quá hạn') + o('cam', sap, 'Đến hạn trong 7 ngày') +
-      o('xanh', dang, 'Đang làm, đang chờ') + o('luc', xong, 'Đã xong');
+    return ra.sort(function (a, b) { return a.localeCompare(b, 'vi'); });
   }
 
-  function dayLoc() {
-    var ds = DL.dau_viec || [];
-    nap('#loc-nguoi', ds.map(function (v) { return v.nguoi; }));
-    nap('#loc-nhom', ds.map(function (v) { return v.nhom; }));
-    function nap(sel, mang) {
-      var el = $(sel), cu = el.value;
-      var ten = mang.filter(function (x) { return x; })
-        .filter(function (x, i, a) { return a.indexOf(x) === i; })
-        .sort(function (a, b) { return a.localeCompare(b, 'vi'); });
-      el.innerHTML = '<option value="">Tất cả</option>' + ten.map(function (x) {
-        return '<option value="' + hoaHtml(x) + '">' + hoaHtml(x) + '</option>';
-      }).join('');
-      el.value = cu;
-    }
-  }
+  /* ---------- lọc, xếp ---------- */
 
-  /* lọc theo bộ lọc rồi xếp theo mức khẩn: quá hạn trước, trong mỗi mức việc gấp lên đầu,
-     rồi đến hạn gần nhất; việc không có hạn xuống cuối nhóm */
-  var HANG = { 'qua-han': 0, 'dang-lam': 1, 'cho': 2, 'xong': 3 };
+  var THU_TU = { tre: 0, sap: 1, lam: 2, cho: 3, xong: 4 };
 
-  function xepViec(a, b) {
-    var ta = trangThai(a), tb = trangThai(b);
-    if (HANG[ta] !== HANG[tb]) return HANG[ta] - HANG[tb];
+  function xep(a, b) {
+    var ta = tinhTrang(a), tb = tinhTrang(b);
+    if (THU_TU[ta] !== THU_TU[tb]) return THU_TU[ta] - THU_TU[tb];
     if (a.gap && !b.gap) return -1;
     if (b.gap && !a.gap) return 1;
     var da = docNgay(a.han), db = docNgay(b.han);
@@ -533,164 +622,390 @@ h2.tieu-chieu{display:none}
     return 0;
   }
 
-  function locViec() {
-    var fN = $('#loc-nguoi').value, fM = $('#loc-nhom').value,
-        fT = $('#loc-tt').value, fQ = $('#loc-tim').value.trim().toLowerCase();
-    return (DL.dau_viec || []).filter(function (v) {
-      var tt = trangThai(v);
-      if (fN && v.nguoi !== fN) return false;
-      if (fM && v.nhom !== fM) return false;
-      if (fT === 'chua' && tt === 'xong') return false;
-      if (fT && fT !== 'chua' && tt !== fT) return false;
-      if (fQ) {
-        var k = ((v.viec || '') + ' ' + (v.ghi_chu || '') + ' ' + (v.nguoi || '')).toLowerCase();
-        if (k.indexOf(fQ) < 0) return false;
+  /* theo cán bộ đang chọn — dùng cho ô đếm và cả ba chế độ xem */
+  function theoNguoi() {
+    var ds = (DL.dau_viec || []).slice();
+    if (LOC_NGUOI) ds = ds.filter(function (v) { return (v.nguoi || '').trim() === LOC_NGUOI; });
+    return ds;
+  }
+  /* thêm bộ lọc của riêng chế độ Danh sách */
+  function locDanhSach() {
+    var q = LOC_TIM.trim().toLowerCase();
+    return theoNguoi().filter(function (v) {
+      if (LOC_TT !== 'tat-ca' && tinhTrang(v) !== LOC_TT) return false;
+      if (LOC_NHOM && (v.nhom || '').trim() !== LOC_NHOM) return false;
+      if (q) {
+        var k = ((v.viec || '') + ' ' + (v.ghi_chu || '') + ' ' + (v.nguoi || '') + ' ' +
+                 (v.nguoi_theo_doi || '')).toLowerCase();
+        if (k.indexOf(q) < 0) return false;
       }
       return true;
-    }).sort(xepViec);
+    }).sort(xep);
+  }
+  function dem(ds, t) {
+    return ds.filter(function (v) { return tinhTrang(v) === t; }).length;
   }
 
-  /* ---------- Kanban ---------- */
+  /* ---------- vẽ ---------- */
 
-  var COT_TT = [
-    ['qua-han', 'Quá hạn', 'do'],
-    ['cho', 'Chờ', 'xanh'],
-    ['dang-lam', 'Đang làm', 'cam'],
-    ['xong', 'Đã xong', 'luc']
-  ];
-  var CHUA_GHI = '(chưa ghi)';
+  function ve() { veDau(); veTong(); veCanBo(); veXem(); veChiTieu(); }
 
-  function chiaCot(ds) {
-    if (COT === 'trang_thai') {
-      var fT = $('#loc-tt').value;
-      return COT_TT.map(function (d) {
-        return {
-          ten: d[1], mau: d[2],
-          viec: ds.filter(function (v) { return trangThai(v) === d[0]; }),
-          /* giữ cột rỗng khi bộ lọc vẫn cho phép trạng thái đó — cột "Quá hạn" rỗng
-             là tin tốt, phải nhìn thấy; còn cột bị lọc bỏ thì không hiện cho đỡ rối */
-          giuRong: fT === '' || fT === d[0] || (fT === 'chua' && d[0] !== 'xong')
-        };
-      }).filter(function (c) { return c.viec.length || c.giuRong; });
-    }
-    var ten = ds.map(function (v) { return (v[COT] || '').trim() || CHUA_GHI; })
-      .filter(function (x, i, a) { return a.indexOf(x) === i; })
-      .sort(function (a, b) {
-        if (a === CHUA_GHI) return 1;
-        if (b === CHUA_GHI) return -1;
-        return a.localeCompare(b, 'vi');
-      });
-    return ten.map(function (t) {
-      return {
-        ten: t, mau: 'xanh', giuRong: false,
-        viec: ds.filter(function (v) { return ((v[COT] || '').trim() || CHUA_GHI) === t; })
-      };
-    });
-  }
-
-  function theViec(v) {
-    var tt = trangThai(v), n = soNgay(v.han), lop = 'l-xanh';
-    if (tt === 'qua-han') lop = 'l-do';
-    else if (tt === 'xong') lop = 'l-luc';
-    else if (n !== null && n >= 0 && n <= 7) lop = 'l-cam';
-
-    var chan = [];
-    if (COT !== 'nguoi' && v.nguoi) {
-      chan.push('<span class="vien ng">' + hoaHtml(v.nguoi) + '</span>');
-    }
-    if (v.han) {
-      var mauHan = '', chuHan = 'Hạn ' + ngayNgan(v.han);
-      if (tt !== 'xong' && n !== null) {
-        if (n < 0) { mauHan = ' do'; chuHan = 'Quá ' + Math.abs(n) + ' ngày'; }
-        else if (n === 0) { mauHan = ' do'; chuHan = 'Hạn hôm nay'; }
-        else if (n <= 7) { mauHan = ' cam'; chuHan = 'Còn ' + n + ' ngày'; }
-        else { chuHan = 'Hạn ' + ngayNgan(v.han) + ' · còn ' + n + ' ngày'; }
-      }
-      chan.push('<span class="vien han' + mauHan + '" title="Hạn ' + ngayVn(v.han) + '">' +
-        chuHan + '</span>');
+  function veDau() {
+    $('#ten-dv').textContent = DL.don_vi || 'Bảng theo dõi giao việc';
+    $('#dong-cap-nhat').textContent = 'Cập nhật ' + ngayVn(DL.cap_nhat) +
+      (VAI === 'lanhdao' ? ' · Ban lãnh đạo' : ' · Cán bộ');
+    var c = $('#canh-so-lieu');
+    if (DL.ghi_chu_so_lieu) {
+      c.innerHTML = '<b>Lưu ý số liệu:</b> ' + hoa(DL.ghi_chu_so_lieu);
+      c.style.display = 'block';
     } else {
-      chan.push('<span class="vien" title="Nhiệm vụ thường xuyên hoặc chưa đặt hạn">Không hạn</span>');
+      c.style.display = 'none';
     }
-    if (COT !== 'trang_thai') {
-      chan.push('<span class="nhan-tt ' + NHAN[tt][0] + '">' + NHAN[tt][1] + '</span>');
-    }
-    if (COT !== 'nhom' && v.nhom) {
-      chan.push('<span class="vien">' + hoaHtml(v.nhom) + '</span>');
-    }
-
-    return '<article class="the-viec ' + lop + '">' +
-      '<div class="tieu">' +
-      (v.gap && tt !== 'xong' ? '<span class="co-gap" title="Việc gấp"></span>' : '') +
-      hoaHtml(v.viec) + '</div>' +
-      (v.ghi_chu ? '<div class="gc" title="' + hoaHtml(v.ghi_chu) + '">' +
-        hoaHtml(v.ghi_chu) + '</div>' : '') +
-      '<div class="chan-the">' + chan.join('') + '</div>' +
-      '</article>';
+    $('#chan-nguon').innerHTML = DL.nguon ? 'Nguồn: ' + hoa(DL.nguon) : '';
+    $('#chu-cuoi').innerHTML = 'Cột Kanban là <b>giai đoạn xử lý</b> công việc. Nhãn trên thẻ ' +
+      'cảnh báo thời hạn: <b>Quá hạn</b> là đã qua hạn mà chưa xong, <b>Sắp đến hạn</b> là còn ' +
+      SAP_NGAY + ' ngày trở xuống. Ô <b>Tiến độ</b> ghi “—” nghĩa là chưa nhập phần trăm, ' +
+      'không phải 0%.';
   }
 
-  function htmlKanban(ds) {
-    var cot = chiaCot(ds);
-    if (!cot.length) return '<div class="trong">Không có đầu việc nào khớp bộ lọc.</div>';
-    return '<div class="kanban">' + cot.map(function (c) {
-      return '<section class="cot ' + c.mau + '">' +
-        '<div class="dinh"><h3>' + hoaHtml(c.ten) + '</h3>' +
-        '<span class="dem">' + c.viec.length + '</span></div>' +
-        '<div class="than">' +
-        (c.viec.length ? c.viec.map(theViec).join('')
-                       : '<div class="cot-trong">Không có việc nào</div>') +
-        '</div></section>';
-    }).join('') + '</div>';
+  function veTong() {
+    var ds = theoNguoi();
+    var mo_ = ds.filter(function (v) { return tinhTrang(v) !== 'xong'; }).length;
+    var o = [
+      ['Việc đang giao', mo_, 'Chưa hoàn thành', 'var(--chu)'],
+      ['Đang thực hiện', dem(ds, 'lam') + dem(ds, 'cho'), 'Còn trên ' + SAP_NGAY + ' ngày', 'var(--lam)'],
+      ['Sắp đến hạn', dem(ds, 'sap'), 'Còn ' + SAP_NGAY + ' ngày trở xuống', 'var(--sap)'],
+      ['Quá hạn', dem(ds, 'tre'), 'Cần đôn đốc ngay', 'var(--tre)'],
+      ['Đã hoàn thành', dem(ds, 'xong'), 'Trong kỳ theo dõi', 'var(--xong)']
+    ];
+    $('#o-tong').innerHTML = o.map(function (x) {
+      return '<div class="o"><div class="nhan">' + x[0] + '</div>' +
+        '<div class="so" style="color:' + x[3] + '">' + x[1] + '</div>' +
+        '<div class="lo">' + x[2] + '</div></div>';
+    }).join('');
   }
 
-  function htmlBang(ds) {
-    var h = '<table><thead><tr><th style="width:52px">TT</th><th>Việc</th>' +
-      '<th style="width:160px">Người phụ trách</th><th style="width:126px">Hạn</th>' +
-      '<th style="width:118px">Trạng thái</th><th style="width:150px">Mảng việc</th>' +
-      '</tr></thead><tbody>';
+  function veCanBo() {
+    var tat = DL.dau_viec || [];
+    var h = dsCanBo().map(function (ng) {
+      var mine = tat.filter(function (v) { return (v.nguoi || '').trim() === ng; });
+      var xong = dem(mine, 'xong');
+      var co = mine.map(tienDo).filter(function (x) { return x !== null; });
+      var tb = co.length ? Math.round(co.reduce(function (a, b) { return a + b; }, 0) / co.length) : null;
+      var vai = chucDanh(ng);
+      return '<button class="cb' + (LOC_NGUOI === ng ? ' chon' : '') + '" data-nguoi="' + hoa(ng) +
+          '" aria-pressed="' + (LOC_NGUOI === ng ? 'true' : 'false') + '">' +
+        '<div class="tren">' +
+          '<div class="anh" style="background:' + mauAnh(ng) + '">' + hoa(chuDau(ng)) + '</div>' +
+          '<div style="min-width:0">' +
+            '<div class="ten">' + hoa(ng) + '</div>' +
+            '<div class="vai">' + (vai ? hoa(vai) : 'Chưa ghi chức danh') + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="hang"><span>Hoàn thành ' + xong + '/' + mine.length + ' việc</span>' +
+          '<b>' + (tb === null ? '—' : tb + '%') + '</b></div>' +
+        '<div class="thanh"><i style="width:' + (tb === null ? 0 : tb) + '%"></i></div>' +
+        '<div class="chips">' +
+          '<span class="ch ch-lam">Đang làm ' + (dem(mine, 'lam') + dem(mine, 'cho')) + '</span>' +
+          '<span class="ch ch-sap">Sắp hạn ' + dem(mine, 'sap') + '</span>' +
+          '<span class="ch ch-tre">Quá hạn ' + dem(mine, 'tre') + '</span>' +
+        '</div></button>';
+    }).join('');
+    $('#luoi-cb').innerHTML = h || '<div class="trong">Chưa có đầu việc nào được giao.</div>';
+    $('#nut-bo-loc').style.display = LOC_NGUOI ? 'inline-block' : 'none';
+  }
 
-    ds.forEach(function (v, i) {
-      var tt = trangThai(v), n = soNgay(v.han), lop = [];
-      if (tt === 'qua-han') lop.push('qua-han');
-      else if (tt !== 'xong' && n !== null && n >= 0 && n <= 7) lop.push('sap-han');
-      if (tt === 'xong') lop.push('da-xong');
+  /* ----- thẻ việc dùng chung cho kanban ----- */
+  function theViec(v, hienGiaiDoan) {
+    var tt = tinhTrang(v), td = tienDo(v), lo = loHan(v), ng = (v.nguoi || '').trim();
+    var co = '';
+    if (tt === 'tre') co = '<span class="co co-tre">Quá hạn ' + Math.abs(soNgay(v.han)) + ' ngày</span>';
+    else if (tt === 'sap') co = '<span class="co co-sap">' + (soNgay(v.han) === 0 ? 'Hạn hôm nay' : 'Sắp đến hạn') + '</span>';
+    else if (v.gap) co = '<span class="co co-gap">Việc gấp</span>';
 
-      var con = '';
-      if (tt !== 'xong' && n !== null) {
-        if (n < 0) con = '<span class="con do">quá hạn ' + Math.abs(n) + ' ngày</span>';
-        else if (n === 0) con = '<span class="con do">hạn hôm nay</span>';
-        else if (n <= 7) con = '<span class="con cam">còn ' + n + ' ngày</span>';
-        else con = '<span class="con xam">còn ' + n + ' ngày</span>';
-      }
+    return '<article class="viec' + (tt === 'tre' ? ' tre' : '') +
+        (tt === 'xong' ? ' da-xong' : '') + '">' +
+      '<div class="tren">' +
+        '<span class="the-loai">' + hoa(v.nhom || 'Chưa xếp mảng') + '</span>' + co +
+      '</div>' +
+      '<div class="tieu">' + hoa(v.viec) + '</div>' +
+      (hienGiaiDoan ? '<div class="theo-doi">Giai đoạn: ' + hoa(TEN_GD[giaiDoan(v)]) + '</div>' : '') +
+      (v.nguoi_theo_doi ? '<div class="theo-doi">Theo dõi: ' + hoa(v.nguoi_theo_doi) + '</div>' : '') +
+      (v.ghi_chu ? '<div class="gc" title="' + hoa(v.ghi_chu) + '">' + hoa(v.ghi_chu) + '</div>' : '') +
+      '<div class="td"><div class="thanh"><i style="width:' + (td === null ? 0 : td) +
+        '%;background:' + TT[tt].bar + '"></i></div>' +
+        '<span class="so">' + (td === null ? '—' : td + '%') + '</span></div>' +
+      '<div class="chan">' +
+        '<div class="ai">' +
+          (ng ? '<span class="anh-nho" style="background:' + mauAnh(ng) + '">' + hoa(chuDau(ng)) +
+                '</span><span>' + hoa(tenNgan(ng)) + '</span>'
+              : '<span style="font-size:12px;color:var(--chu-phu)">Chưa giao người</span>') +
+        '</div>' +
+        '<div class="han"><b>' + (v.han ? 'Hạn ' + ngayNgan(v.han) : 'Không hạn') + '</b>' +
+          (lo ? '<span style="color:' + TT[tt].chu + '">' + lo + '</span>' : '') +
+        '</div>' +
+      '</div></article>';
+  }
 
-      h += '<tr class="' + lop.join(' ') + '">' +
-        '<td>' + (i + 1) + '</td>' +
-        '<td class="viec">' + (v.gap && tt !== 'xong' ? '<span class="co-gap" title="Việc gấp"></span>' : '') +
-          hoaHtml(v.viec) + (v.ghi_chu ? '<span class="gc">' + hoaHtml(v.ghi_chu) + '</span>' : '') + '</td>' +
-        '<td>' + hoaHtml(v.nguoi || '—') + '</td>' +
-        '<td class="han">' + ngayVn(v.han) + con + '</td>' +
-        '<td><span class="nhan-tt ' + NHAN[tt][0] + '">' + NHAN[tt][1] + '</span></td>' +
-        '<td>' + hoaHtml(v.nhom || '—') + '</td></tr>';
+  /* ----- chế độ Kanban ----- */
+  function htmlKanban() {
+    var ds = theoNguoi();
+    return '<div class="vung-kanban"><div class="kanban">' + GIAI_DOAN.map(function (g) {
+      var cards = ds.filter(function (v) { return giaiDoan(v) === g[0]; }).sort(xep);
+      return '<section class="cot">' +
+        '<div class="dinh"><i style="background:' + g[2] + '"></i><h3>' + g[1] + '</h3>' +
+        '<span class="dem">' + cards.length + '</span></div>' +
+        '<div class="goi">' + g[3] + '</div>' +
+        (cards.length ? cards.map(function (v) { return theViec(v, false); }).join('')
+                      : '<div class="cot-trong">Không có việc</div>') +
+        '</section>';
+    }).join('') + '</div></div>';
+  }
+
+  /* ----- chế độ Điều hành ----- */
+  function htmlDieuHanh() {
+    var tat = DL.dau_viec || [];
+    var ds = theoNguoi();
+    var SEG = [['xong', 'Hoàn thành', '#2E7D46', '#fff'], ['lam', 'Đang thực hiện', '#4A7C9B', '#fff'],
+               ['cho', 'Chưa bắt đầu', '#B9B2A6', '#1C1A17'], ['sap', 'Sắp đến hạn', '#C77A1E', '#1C1A17'],
+               ['tre', 'Quá hạn', '#B3261E', '#fff']];
+
+    /* 1. thanh chồng theo cán bộ */
+    var ten = LOC_NGUOI ? [LOC_NGUOI] : dsCanBo();
+    var lonNhat = 1;
+    dsCanBo().forEach(function (n) {
+      var c = tat.filter(function (v) { return (v.nguoi || '').trim() === n; }).length;
+      if (c > lonNhat) lonNhat = c;
     });
-    return h + '</tbody></table>';
+    var chong = ten.map(function (n) {
+      var mine = tat.filter(function (v) { return (v.nguoi || '').trim() === n; });
+      var segs = SEG.map(function (s) {
+        var k = dem(mine, s[0]);
+        return k ? '<div title="' + s[1] + ': ' + k + '" style="width:' + (k / lonNhat * 100) +
+          '%;background:' + s[2] + ';color:' + s[3] + '">' + k + '</div>' : '';
+      }).join('');
+      return '<div class="hang-chong"><div class="ten" title="' + hoa(n) + '">' + hoa(n) + '</div>' +
+        '<div class="chong">' + segs + '</div>' +
+        '<div class="cuoi">' + dem(mine, 'xong') + '/' + mine.length + ' xong</div></div>';
+    }).join('');
+
+    /* 2. lịch đến hạn */
+    var THU = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    var sapToi = ds.filter(function (v) {
+      var n = soNgay(v.han);
+      return tinhTrang(v) !== 'xong' && n !== null && n >= 0 && n <= LICH_NGAY;
+    }).sort(function (a, b) { return soNgay(a.han) - soNgay(b.han); });
+    var lich = sapToi.length ? sapToi.map(function (v) {
+      var n = soNgay(v.han), td = tienDo(v), gan = n <= SAP_NGAY;
+      return '<div class="hang-lich">' +
+        '<div class="o-ngay" style="background:' + (gan ? 'var(--sap-nen)' : 'var(--lam-nen)') +
+          ';color:' + (gan ? 'var(--sap)' : 'var(--lam)') + '">' +
+          '<div class="t">' + THU[docNgay(v.han).getDay()] + '</div>' +
+          '<div class="n">' + ngayNgan(v.han) + '</div></div>' +
+        '<div class="giua"><div class="t">' + hoa(v.viec) + '</div>' +
+          '<div class="p">' + hoa(v.nguoi || 'chưa giao người') +
+          (td === null ? '' : ' · đạt ' + td + '%') + '</div></div>' +
+        '<div class="lo" style="color:' + (gan ? 'var(--sap)' : 'var(--lam)') + '">' +
+          loHan(v) + '</div></div>';
+    }).join('') : '<div style="font-size:13px;color:var(--chu-phu)">Không có việc đến hạn trong ' +
+      LICH_NGAY + ' ngày tới.</div>';
+
+    /* 3. việc cần lãnh đạo xử lý */
+    var canXl = ds.filter(function (v) {
+      var g = giaiDoan(v);
+      return tinhTrang(v) === 'tre' || g === 'vuong' || g === 'kiem-soat';
+    }).sort(xep);
+    var hangXl = canXl.map(function (v) {
+      var tt = tinhTrang(v), g = giaiDoan(v), td = tienDo(v);
+      var loai = tt === 'tre' ? ['Quá hạn ' + Math.abs(soNgay(v.han)) + ' ngày', 'co-tre']
+               : g === 'vuong' ? ['Vướng mắc', 'co-sap']
+               : ['Chờ kiểm soát', 'co-sap'];
+      return '<tr><td style="padding:12px">' +
+        '<div style="font-weight:600;font-size:13px">' + hoa(v.viec) + '</div>' +
+        '<div style="font-size:12px;color:var(--chu-phu)">Hạn ' + ngayVn(v.han) +
+          (td === null ? '' : ' · đạt ' + td + '%') + '</div></td>' +
+        '<td style="padding:12px;font-size:13px">' + hoa(v.nguoi || '—') + '</td>' +
+        '<td style="padding:12px;font-size:13px">' + hoa(v.nguoi_theo_doi || '—') + '</td>' +
+        '<td style="padding:12px;font-size:13px">' +
+          '<span class="co ' + loai[1] + '">' + loai[0] + '</span>' +
+          '<div style="font-size:12px;color:var(--chu-2);margin-top:4px">' +
+          hoa(v.ghi_chu || (g === 'kiem-soat' ? 'Cán bộ báo đã xong, cần kiểm tra kết quả' : '')) +
+          '</div></td></tr>';
+    }).join('');
+
+    /* 4. cơ cấu theo mảng việc */
+    var mang = [];
+    ds.forEach(function (v) {
+      var m = (v.nhom || '').trim() || 'Chưa xếp mảng';
+      if (mang.indexOf(m) < 0) mang.push(m);
+    });
+    mang.sort(function (a, b) { return a.localeCompare(b, 'vi'); });
+    var maxM = 1;
+    mang.forEach(function (m) {
+      var c = ds.filter(function (v) { return ((v.nhom || '').trim() || 'Chưa xếp mảng') === m; }).length;
+      if (c > maxM) maxM = c;
+    });
+    var coCau = mang.map(function (m) {
+      var l = ds.filter(function (v) { return ((v.nhom || '').trim() || 'Chưa xếp mảng') === m; });
+      var x = dem(l, 'xong'), o = l.length - x;
+      return '<div class="hang-mang"><div class="ten">' + hoa(m) + '</div>' +
+        '<div class="hai-mau"><i style="width:' + (x / maxM * 100) + '%;background:#2E7D46"></i>' +
+        '<i style="width:' + (o / maxM * 100) + '%;background:#4A7C9B"></i></div>' +
+        '<div class="cuoi">' + x + ' xong · ' + o + ' mở</div></div>';
+    }).join('');
+
+    /* 5. theo người theo dõi — chỉ hiện khi đã điền */
+    var td_ = [];
+    ds.forEach(function (v) {
+      var n = (v.nguoi_theo_doi || '').trim();
+      if (n && td_.indexOf(n) < 0) td_.push(n);
+    });
+    var hopTd = '';
+    if (td_.length) {
+      hopTd = '<div class="hop"><h3>Theo người theo dõi</h3><table>' +
+        '<thead><tr style="font-size:12px;color:var(--chu-phu);border-bottom:1px solid var(--ke)">' +
+        '<th style="padding:8px 6px">Người theo dõi</th>' +
+        '<th style="padding:8px 6px;text-align:right">Tổng</th>' +
+        '<th style="padding:8px 6px;text-align:right">Đang mở</th>' +
+        '<th style="padding:8px 6px;text-align:right">Quá hạn</th>' +
+        '<th style="padding:8px 6px;text-align:right">Tiến độ BQ</th></tr></thead><tbody>' +
+        td_.sort(function (a, b) { return a.localeCompare(b, 'vi'); }).map(function (n) {
+          var l = ds.filter(function (v) { return (v.nguoi_theo_doi || '').trim() === n; });
+          var tre = dem(l, 'tre');
+          var co = l.map(tienDo).filter(function (x) { return x !== null; });
+          var tb = co.length ? Math.round(co.reduce(function (a, b) { return a + b; }, 0) / co.length) : null;
+          return '<tr style="border-bottom:1px solid var(--ke-nhat);font-size:13px">' +
+            '<td style="padding:10px 6px;font-weight:600">' + hoa(n) + '</td>' +
+            '<td style="padding:10px 6px;text-align:right">' + l.length + '</td>' +
+            '<td style="padding:10px 6px;text-align:right">' +
+              l.filter(function (v) { return tinhTrang(v) !== 'xong'; }).length + '</td>' +
+            '<td style="padding:10px 6px;text-align:right;font-weight:600;color:' +
+              (tre ? 'var(--tre)' : 'var(--chu)') + '">' + tre + '</td>' +
+            '<td style="padding:10px 6px;text-align:right">' + (tb === null ? '—' : tb + '%') + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    } else {
+      hopTd = '<div class="hop"><h3>Theo người theo dõi</h3>' +
+        '<div style="font-size:13px;color:var(--chu-phu)">Chưa điền cột <b>Người theo dõi</b> ' +
+        'trong trang quản trị nên chưa thống kê được.</div></div>';
+    }
+
+    return '<div class="than-khung">' +
+      '<div class="doi">' +
+        '<div class="hop"><div class="dau-lop" style="align-items:baseline">' +
+          '<h3>Tình trạng việc theo cán bộ</h3>' +
+          '<div class="chu-giai">' + SEG.map(function (s) {
+            return '<span class="m"><i style="background:' + s[2] + '"></i>' + s[1] + '</span>';
+          }).join('') + '</div></div>' + chong + '</div>' +
+        '<div class="hop"><h3>Lịch đến hạn ' + LICH_NGAY + ' ngày tới</h3>' + lich + '</div>' +
+      '</div>' +
+      '<div class="hop-xl"><div class="dinh">' +
+        '<h3>Việc cần lãnh đạo xử lý (' + canXl.length + ')</h3>' +
+        '<div class="lo">Gồm việc quá hạn, việc vướng mắc và việc chờ kiểm soát</div></div>' +
+        (canXl.length
+          ? '<div class="cuon-ngang"><table style="min-width:900px"><thead>' +
+            '<tr style="background:var(--nen-phu);font-size:13px">' +
+            '<th style="padding:10px 12px">Công việc</th>' +
+            '<th style="padding:10px 12px;width:160px">Cán bộ</th>' +
+            '<th style="padding:10px 12px;width:170px">Người theo dõi</th>' +
+            '<th style="padding:10px 12px;width:300px">Vấn đề</th></tr></thead>' +
+            '<tbody>' + hangXl + '</tbody></table></div>'
+          : '<div style="padding:22px;text-align:center;color:var(--chu-phu);font-size:13px">' +
+            'Không có việc nào quá hạn, vướng mắc hay chờ kiểm soát.</div>') +
+      '</div>' +
+      '<div class="doi">' +
+        '<div class="hop"><h3>Cơ cấu theo mảng việc</h3>' + coCau + '</div>' +
+        hopTd +
+      '</div></div>';
   }
 
-  function veViec() {
-    dayLoc();
-    var tong = (DL.dau_viec || []).length;
-    var ds = locViec();
+  /* ----- chế độ Danh sách ----- */
+  function htmlDanhSach() {
+    var ds = locDanhSach(), goc = theoNguoi();
+    var CH = [['tat-ca', 'Tất cả'], ['lam', 'Đang thực hiện'], ['sap', 'Sắp đến hạn'],
+              ['tre', 'Quá hạn'], ['cho', 'Chưa bắt đầu'], ['xong', 'Hoàn thành']];
+    var chips = CH.map(function (c) {
+      var n = c[0] === 'tat-ca' ? goc.length : dem(goc, c[0]);
+      return '<button class="vien-tron' + (LOC_TT === c[0] ? ' chon' : '') + '" data-tt="' + c[0] +
+        '" aria-pressed="' + (LOC_TT === c[0] ? 'true' : 'false') + '">' +
+        c[1] + ' (' + n + ')</button>';
+    }).join('');
 
-    $('#dong-dem').textContent = ds.length + ' đầu việc' +
-      (ds.length !== tong ? ' (lọc từ ' + tong + ')' : '');
-    $('#hop-cot').style.display = XEM === 'kanban' ? 'flex' : 'none';
+    var mang = [];
+    (DL.dau_viec || []).forEach(function (v) {
+      var m = (v.nhom || '').trim();
+      if (m && mang.indexOf(m) < 0) mang.push(m);
+    });
+    mang.sort(function (a, b) { return a.localeCompare(b, 'vi'); });
 
-    var vv = $('#vung-viec');
-    vv.className = XEM === 'bang' ? 'xem-bang' : 'xem-kanban';
+    var loc = '<div class="hang-loc">' + chips +
+      '<div class="tim">' +
+        '<select id="loc-nhom" aria-label="Mảng việc"><option value="">Mọi mảng việc</option>' +
+        mang.map(function (m) {
+          return '<option value="' + hoa(m) + '"' + (LOC_NHOM === m ? ' selected' : '') + '>' +
+            hoa(m) + '</option>';
+        }).join('') + '</select>' +
+        '<input type="text" id="loc-tim" placeholder="Tìm trong tên việc, ghi chú" value="' +
+          hoa(LOC_TIM) + '" aria-label="Tìm">' +
+      '</div></div>';
+
     if (!ds.length) {
-      vv.innerHTML = '<div class="trong">Không có đầu việc nào khớp bộ lọc.</div>';
+      return loc + '<div style="padding:32px;text-align:center;color:var(--chu-phu)">' +
+        'Không có công việc nào khớp bộ lọc.</div>';
+    }
+
+    var hang = ds.map(function (v, i) {
+      var tt = tinhTrang(v), td = tienDo(v), lo = loHan(v);
+      return '<tr' + (tt === 'tre' ? ' class="tre"' : '') + '>' +
+        '<td class="tt">' + (i + 1) + '</td>' +
+        '<td><div class="tieu">' + (v.gap && tt !== 'xong' ? '● ' : '') + hoa(v.viec) + '</div>' +
+          (v.ghi_chu ? '<div class="phu">' + hoa(v.ghi_chu) + '</div>' : '') +
+          (v.nguoi_giao ? '<div class="phu">Người giao: ' + hoa(v.nguoi_giao) + '</div>' : '') +
+          '</td>' +
+        '<td>' + hoa(v.nhom || '—') + '</td>' +
+        '<td>' + hoa(v.nguoi || '—') + '</td>' +
+        '<td>' + hoa(v.nguoi_theo_doi || '—') + '</td>' +
+        '<td>' + (v.ngay_giao ? ngayNgan(v.ngay_giao) : '—') + '</td>' +
+        '<td><b>' + (v.han ? ngayNgan(v.han) : '—') + '</b>' +
+          (lo ? '<div class="phu" style="color:' + TT[tt].chu + '">' + lo + '</div>' : '') + '</td>' +
+        '<td><div style="display:flex;align-items:center;gap:8px">' +
+          '<div class="thanh" style="flex:1"><i style="width:' + (td === null ? 0 : td) +
+            '%;background:' + TT[tt].bar + '"></i></div>' +
+          '<span style="font-weight:600;width:38px;text-align:right">' +
+            (td === null ? '—' : td + '%') + '</span></div></td>' +
+        '<td><span class="nhan ' + TT[tt].lop + '">' + TT[tt].ten + '</span>' +
+          '<div class="phu" style="margin-top:4px">' + hoa(TEN_GD[giaiDoan(v)]) + '</div></td>' +
+        '</tr>';
+    }).join('');
+
+    return loc + '<div class="cuon-ngang" id="ds-bang"><table><thead><tr>' +
+      '<th style="width:44px">TT</th><th>Nội dung công việc</th>' +
+      '<th style="width:140px">Mảng việc</th><th style="width:150px">Cán bộ thực hiện</th>' +
+      '<th style="width:160px">Người theo dõi</th><th style="width:92px">Ngày giao</th>' +
+      '<th style="width:104px">Hạn</th><th style="width:150px">Tiến độ</th>' +
+      '<th style="width:150px">Trạng thái</th>' +
+      '</tr></thead><tbody>' + hang + '</tbody></table></div>';
+  }
+
+  function veXem() {
+    var ds = theoNguoi();
+    $('#pham-vi').textContent = (LOC_NGUOI ? 'Cán bộ: ' + LOC_NGUOI : 'Tất cả cán bộ') +
+      ' · ' + (XEM === 'danh-sach' ? locDanhSach().length : ds.length) + ' việc';
+    Array.prototype.forEach.call(document.querySelectorAll('#nhom-xem button'), function (b) {
+      if (b.getAttribute('data-xem') === XEM) b.classList.add('hoat');
+      else b.classList.remove('hoat');
+    });
+    var t = $('#than-xem');
+    if (!ds.length && XEM !== 'danh-sach') {
+      t.innerHTML = '<div style="padding:32px;text-align:center;color:var(--chu-phu)">' +
+        'Cán bộ này chưa có đầu việc nào.</div>';
       return;
     }
-    vv.innerHTML = XEM === 'bang' ? htmlBang(ds) : htmlKanban(ds);
+    t.innerHTML = XEM === 'kanban' ? htmlKanban()
+                : XEM === 'dieu-hanh' ? htmlDieuHanh()
+                : htmlDanhSach();
   }
+
+  /* ---------- chỉ tiêu khoán ---------- */
 
   function tinhDat(kh, th, huong) {
     var k = Number(kh), t = Number(th);
@@ -705,18 +1020,19 @@ h2.tieu-chieu{display:none}
     if (!ds.length) {
       $('#vung-chitieu').innerHTML = '<div class="trong">Chưa nhập chỉ tiêu khoán cho kỳ này.</div>';
     } else {
-      $('#vung-chitieu').innerHTML = '<div class="the-ct">' + ds.map(function (c) {
+      $('#vung-chitieu').innerHTML = '<div class="luoi-ct">' + ds.map(function (c) {
         var dat = tinhDat(c.ke_hoach, c.thuc_hien, c.huong);
         var rong = dat === null ? 0 : Math.max(0, Math.min(100, dat));
-        var mau = dat === null ? '' : (dat >= 95 ? '' : (dat >= 75 ? 'cam' : 'do'));
-        return '<div class="ct"><h3>' + hoaHtml(c.ten) + '</h3>' +
+        var mau = dat === null ? '#6E6A63' : (dat >= 95 ? '#2E7D46' : (dat >= 75 ? '#C77A1E' : '#B3261E'));
+        return '<div class="ct"><h3>' + hoa(c.ten) + '</h3>' +
           '<div class="cap"><span>Thực hiện<b>' + soVn(c.thuc_hien) + '</b></span>' +
           '<span style="text-align:right">Kế hoạch<b>' + soVn(c.ke_hoach) + '</b></span></div>' +
-          '<div class="thanh"><i class="' + mau + '" style="width:' + rong.toFixed(1) + '%"></i></div>' +
-          '<div class="dat"><span>' + hoaHtml(c.don_vi || '') +
+          '<div class="thanh"><i style="width:' + rong.toFixed(1) + '%;background:' + mau + '"></i></div>' +
+          '<div class="dat"><span>' + hoa(c.don_vi || '') +
           (c.huong === 'down' ? ' · càng thấp càng tốt' : '') + '</span>' +
-          '<b>' + (dat === null ? 'chưa có số' : soVn(Number(dat.toFixed(1))) + '%') + '</b></div>' +
-          (c.ghi_chu ? '<div class="gc">' + hoaHtml(c.ghi_chu) + '</div>' : '') +
+          '<b style="color:' + mau + '">' +
+          (dat === null ? 'chưa có số' : soVn(Number(dat.toFixed(1))) + '%') + '</b></div>' +
+          (c.ghi_chu ? '<div class="gc">' + hoa(c.ghi_chu) + '</div>' : '') +
           '</div>';
       }).join('') + '</div>';
     }
@@ -725,27 +1041,31 @@ h2.tieu-chieu{display:none}
     if (VAI !== 'lanhdao' || !cb.length) { $('#vung-ct-canbo').innerHTML = ''; return; }
     var nguoi = cb.map(function (r) { return r.nguoi; })
       .filter(function (x, i, a) { return a.indexOf(x) === i; });
-    var h = '<h3 style="margin:26px 0 10px;font-size:1rem">Chỉ tiêu giao theo cán bộ</h3>' +
-      '<table><thead><tr><th>Cán bộ</th><th>Chỉ tiêu</th><th>Đơn vị</th>' +
+    var h = '<section class="lop"><div class="dau-lop"><h2>Chỉ tiêu giao theo cán bộ</h2></div>' +
+      '<div class="cuon-ngang"><div class="bang-tron"><table><thead><tr>' +
+      '<th>Cán bộ</th><th>Chỉ tiêu</th><th>Đơn vị</th>' +
       '<th style="text-align:right">Kế hoạch</th><th style="text-align:right">Thực hiện</th>' +
       '<th style="text-align:right">Đạt</th></tr></thead><tbody>';
     nguoi.forEach(function (ng) {
       cb.filter(function (r) { return r.nguoi === ng; }).forEach(function (r, j) {
         var dat = tinhDat(r.ke_hoach, r.thuc_hien, r.huong);
-        h += '<tr><td>' + (j === 0 ? '<b>' + hoaHtml(ng) + '</b>' : '') + '</td>' +
-          '<td>' + hoaHtml(r.ten) + '</td><td>' + hoaHtml(r.don_vi || '') + '</td>' +
+        h += '<tr><td>' + (j === 0 ? '<b>' + hoa(ng) + '</b>' : '') + '</td>' +
+          '<td>' + hoa(r.ten) + '</td><td>' + hoa(r.don_vi || '') + '</td>' +
           '<td style="text-align:right">' + soVn(r.ke_hoach) + '</td>' +
           '<td style="text-align:right">' + soVn(r.thuc_hien) + '</td>' +
-          '<td style="text-align:right"><b>' + (dat === null ? '—' : soVn(Number(dat.toFixed(1))) + '%') + '</b></td></tr>';
+          '<td style="text-align:right"><b>' +
+            (dat === null ? '—' : soVn(Number(dat.toFixed(1))) + '%') + '</b></td></tr>';
       });
     });
-    $('#vung-ct-canbo').innerHTML = h + '</tbody></table>';
+    $('#vung-ct-canbo').innerHTML = h + '</tbody></table></div></div></section>';
   }
+
+  /* ---------- điều khiển ---------- */
 
   function doiThe(t) {
     theHienTai = t;
-    $('#the-viec').style.display = t === 'viec' ? 'block' : 'none';
-    $('#the-chitieu').style.display = t === 'chitieu' ? 'block' : 'none';
+    $('#the-viec').style.display = t === 'viec' ? 'flex' : 'none';
+    $('#the-chitieu').style.display = t === 'chitieu' ? 'flex' : 'none';
     Array.prototype.forEach.call(document.querySelectorAll('nav.the button'), function (b) {
       if (b.getAttribute('data-the') === t) b.classList.add('hoat');
       else b.classList.remove('hoat');
@@ -754,19 +1074,14 @@ h2.tieu-chieu{display:none}
 
   function doiXem(x) {
     XEM = x;
-    Array.prototype.forEach.call(document.querySelectorAll('#nhom-xem button'), function (b) {
-      if (b.getAttribute('data-xem') === x) b.classList.add('hoat');
-      else b.classList.remove('hoat');
-    });
-    try { localStorage.setItem(KHOA_XEM, JSON.stringify({ xem: XEM, cot: COT })); } catch (e) {}
-    if (DL) veViec();
+    try { localStorage.setItem(KHOA_XEM, JSON.stringify({ xem: XEM })); } catch (e) {}
+    if (DL) veXem();
   }
 
   function batChieu() {
     dangChieu = !dangChieu;
-    if (dangChieu) document.body.classList.add('chieu');
-    else document.body.classList.remove('chieu');
-    $('#nut-chieu').textContent = dangChieu ? 'Thoát trình chiếu' : 'Trình chiếu';
+    document.body.classList.toggle('chieu', dangChieu);
+    $('#nut-chieu').lastChild.textContent = dangChieu ? ' Thoát trình chiếu' : ' Trình chiếu';
     if (dangChieu) {
       if (document.documentElement.requestFullscreen) {
         document.documentElement.requestFullscreen().catch(function () {});
@@ -803,19 +1118,44 @@ h2.tieu-chieu{display:none}
   $('#nut-chieu').addEventListener('click', batChieu);
   $('#nut-tai').addEventListener('click', taiLai);
   $('#nut-dong').addEventListener('click', dong);
-  ['#loc-nguoi', '#loc-nhom', '#loc-tt', '#loc-tim'].forEach(function (s) {
-    $(s).addEventListener('input', function () { if (DL) veViec(); });
-  });
-  $('#loc-cot').addEventListener('change', function () {
-    COT = $('#loc-cot').value;
-    try { localStorage.setItem(KHOA_XEM, JSON.stringify({ xem: XEM, cot: COT })); } catch (e) {}
-    if (DL) veViec();
+  $('#nut-bo-loc').addEventListener('click', function () {
+    LOC_NGUOI = null; veTong(); veCanBo(); veXem();
   });
   Array.prototype.forEach.call(document.querySelectorAll('#nhom-xem button'), function (b) {
     b.addEventListener('click', function () { doiXem(b.getAttribute('data-xem')); });
   });
   Array.prototype.forEach.call(document.querySelectorAll('nav.the button'), function (b) {
     b.addEventListener('click', function () { doiThe(b.getAttribute('data-the')); });
+  });
+
+  /* chọn cán bộ, chọn chip trạng thái — gắn một lần, bắt theo phần tử cha */
+  $('#luoi-cb').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.cb') : null;
+    if (!b) return;
+    var ng = b.getAttribute('data-nguoi');
+    LOC_NGUOI = (LOC_NGUOI === ng) ? null : ng;
+    veTong(); veCanBo(); veXem();
+  });
+  $('#than-xem').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.vien-tron') : null;
+    if (!b) return;
+    LOC_TT = b.getAttribute('data-tt');
+    veXem();
+  });
+  $('#than-xem').addEventListener('input', function (e) {
+    var el = e.target;
+    if (el.id === 'loc-tim') {
+      LOC_TIM = el.value;
+      var vt = el.selectionStart;
+      veXem();
+      var moi = document.getElementById('loc-tim');
+      if (moi) { moi.focus(); try { moi.setSelectionRange(vt, vt); } catch (x) {} }
+    } else if (el.id === 'loc-nhom') {
+      LOC_NHOM = el.value;
+      veXem();
+      var m2 = document.getElementById('loc-nhom');
+      if (m2) m2.focus();
+    }
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && dangChieu) batChieu();
@@ -824,13 +1164,11 @@ h2.tieu-chieu{display:none}
   /* dạng xem đã chọn lần trước */
   var xl = null;
   try { xl = JSON.parse(localStorage.getItem(KHOA_XEM) || 'null'); } catch (e) {}
-  if (xl && (xl.xem === 'bang' || xl.xem === 'kanban')) {
-    COT = (xl.cot === 'nguoi' || xl.cot === 'nhom') ? xl.cot : 'trang_thai';
-    $('#loc-cot').value = COT;
-    doiXem(xl.xem);
-  } else {
-    doiXem('kanban');
-  }
+  if (xl && ['kanban', 'dieu-hanh', 'danh-sach'].indexOf(xl.xem) >= 0) XEM = xl.xem;
+  Array.prototype.forEach.call(document.querySelectorAll('#nhom-xem button'), function (b) {
+    if (b.getAttribute('data-xem') === XEM) b.classList.add('hoat');
+    else b.classList.remove('hoat');
+  });
 
   var luu = null;
   try { luu = JSON.parse(localStorage.getItem(KHOA_NHO) || 'null'); } catch (e) {}
