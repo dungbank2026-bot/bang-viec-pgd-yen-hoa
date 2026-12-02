@@ -84,10 +84,69 @@ nav.the button{
 }
 nav.the button.hoat{color:var(--chinh-dam);border-bottom-color:var(--chinh)}
 
+/* ====== Chọn dạng xem ====== */
+.hang-xem{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:13px}
+.nhom-nut{display:inline-flex;border:1px solid var(--ke);border-radius:9px;
+  overflow:hidden;background:#fff}
+.nhom-nut button{border:none;border-radius:0;background:#fff;color:var(--chu-phu);
+  padding:9px 17px;font-size:.88rem}
+.nhom-nut button + button{border-left:1px solid var(--ke)}
+.nhom-nut button:hover{background:var(--nen-phu)}
+.nhom-nut button.hoat{background:var(--chinh);color:#fff}
+.hang-xem .xep{display:flex;align-items:center;gap:9px}
+.hang-xem .xep label{margin:0;white-space:nowrap}
+.hang-xem .xep select{padding:8px 10px;font-size:.88rem;width:auto}
+
 .loc{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:flex-end}
 .loc > div{flex:1 1 170px;min-width:140px}
 .loc label{margin:0 0 5px}
 .loc select,.loc input{padding:9px 10px;font-size:.9rem}
+
+.dong-dem{font-size:.8rem;color:var(--chu-phu);margin-bottom:10px}
+
+/* ====== Kanban ====== */
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(258px,1fr);
+  gap:12px;align-items:start;overflow-x:auto;padding-bottom:10px}
+.cot{background:var(--nen-phu);border:1px solid var(--ke);border-radius:12px;
+  display:flex;flex-direction:column}
+.cot > .dinh{display:flex;align-items:center;gap:9px;padding:11px 13px;background:#fff;
+  border-bottom:1px solid var(--ke);border-top:4px solid var(--xam);border-radius:11px 11px 0 0}
+.cot > .dinh h3{font-size:.85em;text-transform:uppercase;letter-spacing:.4px;
+  color:var(--chu-phu);line-height:1.3}
+.cot > .dinh .dem{margin-left:auto;background:var(--nen-phu);border-radius:999px;
+  padding:2px 10px;font-size:.8em;font-weight:700;color:var(--chu-phu);
+  font-variant-numeric:tabular-nums}
+.cot.do > .dinh{border-top-color:var(--do)}
+.cot.do > .dinh h3{color:#8A2017}
+.cot.do > .dinh .dem{background:#FBEAE8;color:#8A2017}
+.cot.cam > .dinh{border-top-color:var(--phu-dam)}
+.cot.cam > .dinh h3{color:var(--phu-dam)}
+.cot.luc > .dinh{border-top-color:var(--luc)}
+.cot.luc > .dinh h3{color:#1F5C33}
+.cot.xanh > .dinh{border-top-color:var(--chinh)}
+.cot.xanh > .dinh h3{color:var(--chinh-dam)}
+.cot > .than{padding:10px;display:flex;flex-direction:column;gap:9px}
+
+.the-viec{background:#fff;border:1px solid var(--ke);border-left:4px solid var(--xam);
+  border-radius:9px;padding:11px 12px;box-shadow:0 1px 2px rgba(28,26,23,.05)}
+.the-viec.l-do{border-left-color:var(--do)}
+.the-viec.l-cam{border-left-color:var(--cam)}
+.the-viec.l-luc{border-left-color:var(--luc)}
+.the-viec.l-xanh{border-left-color:var(--chinh)}
+.the-viec .tieu{font-weight:600;line-height:1.38;font-size:.95em}
+.the-viec.l-luc .tieu{text-decoration:line-through;color:var(--chu-phu)}
+.the-viec .gc{margin-top:5px;font-size:.82em;color:var(--chu-phu);line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.the-viec .chan-the{display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  margin-top:9px;padding-top:9px;border-top:1px dashed var(--ke);font-size:.8em}
+.vien{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--nen-phu);
+  color:var(--chu-phu);font-weight:600;white-space:nowrap;font-size:1em}
+.vien.ng{background:#EFEAF5;color:#4A3B63}
+.vien.han{font-variant-numeric:tabular-nums}
+.vien.han.do{background:#FBEAE8;color:#8A2017}
+.vien.han.cam{background:#FDF1D8;color:var(--phu-dam)}
+.cot-trong{padding:16px 12px;text-align:center;color:var(--chu-phu);
+  font-size:.82em;font-style:italic}
 
 table{width:100%;border-collapse:collapse;background:#fff;
   border:1px solid var(--ke);border-radius:10px;overflow:hidden}
@@ -108,6 +167,7 @@ td.han{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 .nhan-tt{display:inline-block;padding:3px 10px;border-radius:999px;
   font-size:.75rem;font-weight:700;white-space:nowrap}
+.the-viec .nhan-tt{font-size:1em;padding:3px 9px}
 .tt-xong{background:#E4F1E8;color:#1F5C33}
 .tt-dang-lam{background:#FDF1D8;color:var(--phu-dam)}
 .tt-qua-han{background:#FBEAE8;color:#8A2017}
@@ -137,23 +197,29 @@ footer.chan{max-width:1400px;margin:0 auto;padding:10px 20px 34px;
 
 /* ====== Chế độ trình chiếu ====== */
 body.chieu{--co-chu:21px}
-body.chieu .loc,body.chieu footer.chan,body.chieu nav.the{display:none}
+body.chieu .loc,body.chieu .hang-xem,body.chieu footer.chan,body.chieu nav.the,
+body.chieu .dong-dem{display:none}
 body.chieu header.dau .day button.an-khi-chieu{display:none}
 body.chieu .vung{max-width:none;padding:22px 30px}
 body.chieu th,body.chieu td{padding:13px 16px}
 body.chieu td.viec{max-width:none}
 body.chieu .o .so{font-size:2.7rem}
 body.chieu h2.tieu-chieu{display:block;font-size:1.3rem;color:var(--chinh-dam);margin-bottom:14px}
+body.chieu .kanban{grid-auto-columns:minmax(300px,1fr);gap:14px}
+body.chieu .the-viec .gc{-webkit-line-clamp:3}
 h2.tieu-chieu{display:none}
-@media print{header.dau .day,.loc,nav.the{display:none}}
-#vung-viec,#vung-ct-canbo{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media print{header.dau .day,.loc,.hang-xem,nav.the{display:none}}
+#vung-viec.xem-bang,#vung-ct-canbo{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media (max-width:760px){
   .vung{padding:14px}
   th,td{padding:9px 10px;font-size:.9rem}
   td.viec{max-width:none;min-width:190px}
   header.dau{padding:12px 14px}
   .o .so{font-size:1.6rem}
-  /* Trên điện thoại bỏ cột Mảng việc cho đỡ tràn ngang */
+  /* Điện thoại: cột kanban xếp dọc, cuộn theo chiều dài trang cho dễ lướt */
+  .kanban{grid-auto-flow:row;grid-auto-columns:auto;overflow-x:visible}
+  .cot > .dinh{position:sticky;top:0;z-index:2}
+  /* Bảng: bỏ cột Mảng việc và TT cho đỡ tràn ngang */
   #vung-viec th:nth-child(6),#vung-viec td:nth-child(6){display:none}
   #vung-viec th:nth-child(1),#vung-viec td:nth-child(1){display:none}
   #vung-viec th:nth-child(3),#vung-viec td:nth-child(3){width:auto;min-width:112px}
@@ -224,6 +290,22 @@ h2.tieu-chieu{display:none}
 
     <section id="the-viec">
       <h2 class="tieu-chieu">Đầu việc và hạn hoàn thành</h2>
+
+      <div class="hang-xem">
+        <div class="nhom-nut" id="nhom-xem">
+          <button data-xem="kanban" class="hoat">Kanban</button>
+          <button data-xem="bang">Bảng</button>
+        </div>
+        <div class="xep" id="hop-cot">
+          <label for="loc-cot">Xếp cột theo</label>
+          <select id="loc-cot">
+            <option value="trang_thai">Trạng thái</option>
+            <option value="nguoi">Người phụ trách</option>
+            <option value="nhom">Mảng việc</option>
+          </select>
+        </div>
+      </div>
+
       <div class="loc">
         <div>
           <label for="loc-nguoi">Người phụ trách</label>
@@ -249,6 +331,7 @@ h2.tieu-chieu{display:none}
           <input type="text" id="loc-tim" placeholder="Từ khóa trong tên việc">
         </div>
       </div>
+      <div class="dong-dem" id="dong-dem"></div>
       <div id="vung-viec"></div>
     </section>
 
@@ -272,8 +355,10 @@ h2.tieu-chieu{display:none}
   'use strict';
   var TEP = 'du-lieu.enc.json';
   var KHOA_NHO = 'bangviec.pgdyenhoa.phien';
+  var KHOA_XEM = 'bangviec.pgdyenhoa.xem';
   var DL = null, VAI = 'canbo', MK = null;
   var dangChieu = false, hcChuyen = null, hcTai = null, theHienTai = 'viec';
+  var XEM = 'kanban', COT = 'trang_thai';
 
   function $(s) { return document.querySelector(s); }
 
@@ -299,6 +384,11 @@ h2.tieu-chieu{display:none}
     var d = docNgay(s);
     if (!d) return s ? hoaHtml(s) : '—';
     return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear();
+  }
+  function ngayNgan(s) {
+    var d = docNgay(s);
+    if (!d) return s ? hoaHtml(s) : '';
+    return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2);
   }
   function soNgay(s) {
     var d = docNgay(s);
@@ -386,6 +476,13 @@ h2.tieu-chieu{display:none}
     return v.trang_thai === 'cho' ? 'cho' : 'dang-lam';
   }
 
+  var NHAN = {
+    'qua-han': ['tt-qua-han', 'Quá hạn'],
+    'dang-lam': ['tt-dang-lam', 'Đang làm'],
+    'cho': ['tt-cho', 'Chờ'],
+    'xong': ['tt-xong', 'Đã xong']
+  };
+
   function veTong() {
     var ds = DL.dau_viec || [];
     var qh = 0, sap = 0, dang = 0, xong = 0;
@@ -420,14 +517,26 @@ h2.tieu-chieu{display:none}
     }
   }
 
-  function veViec() {
-    dayLoc();
-    var tong = (DL.dau_viec || []).length;
-    var ds = (DL.dau_viec || []).slice();
+  /* lọc theo bộ lọc rồi xếp theo mức khẩn: quá hạn trước, trong mỗi mức việc gấp lên đầu,
+     rồi đến hạn gần nhất; việc không có hạn xuống cuối nhóm */
+  var HANG = { 'qua-han': 0, 'dang-lam': 1, 'cho': 2, 'xong': 3 };
+
+  function xepViec(a, b) {
+    var ta = trangThai(a), tb = trangThai(b);
+    if (HANG[ta] !== HANG[tb]) return HANG[ta] - HANG[tb];
+    if (a.gap && !b.gap) return -1;
+    if (b.gap && !a.gap) return 1;
+    var da = docNgay(a.han), db = docNgay(b.han);
+    if (da && db) return da - db;
+    if (da) return -1;
+    if (db) return 1;
+    return 0;
+  }
+
+  function locViec() {
     var fN = $('#loc-nguoi').value, fM = $('#loc-nhom').value,
         fT = $('#loc-tt').value, fQ = $('#loc-tim').value.trim().toLowerCase();
-
-    ds = ds.filter(function (v) {
+    return (DL.dau_viec || []).filter(function (v) {
       var tt = trangThai(v);
       if (fN && v.nguoi !== fN) return false;
       if (fM && v.nhom !== fM) return false;
@@ -438,36 +547,103 @@ h2.tieu-chieu{display:none}
         if (k.indexOf(fQ) < 0) return false;
       }
       return true;
-    });
+    }).sort(xepViec);
+  }
 
-    var hang = { 'qua-han': 0, 'dang-lam': 1, 'cho': 2, 'xong': 3 };
-    ds.sort(function (a, b) {
-      var ta = trangThai(a), tb = trangThai(b);
-      if (hang[ta] !== hang[tb]) return hang[ta] - hang[tb];
-      if (a.gap && !b.gap) return -1;
-      if (b.gap && !a.gap) return 1;
-      var da = docNgay(a.han), db = docNgay(b.han);
-      if (da && db) return da - db;
-      if (da) return -1;
-      if (db) return 1;
-      return 0;
-    });
+  /* ---------- Kanban ---------- */
 
-    if (!ds.length) {
-      $('#vung-viec').innerHTML = '<div class="trong">Không có đầu việc nào khớp bộ lọc.</div>';
-      return;
+  var COT_TT = [
+    ['qua-han', 'Quá hạn', 'do'],
+    ['cho', 'Chờ', 'xanh'],
+    ['dang-lam', 'Đang làm', 'cam'],
+    ['xong', 'Đã xong', 'luc']
+  ];
+  var CHUA_GHI = '(chưa ghi)';
+
+  function chiaCot(ds) {
+    if (COT === 'trang_thai') {
+      var fT = $('#loc-tt').value;
+      return COT_TT.map(function (d) {
+        return {
+          ten: d[1], mau: d[2],
+          viec: ds.filter(function (v) { return trangThai(v) === d[0]; }),
+          /* giữ cột rỗng khi bộ lọc vẫn cho phép trạng thái đó — cột "Quá hạn" rỗng
+             là tin tốt, phải nhìn thấy; còn cột bị lọc bỏ thì không hiện cho đỡ rối */
+          giuRong: fT === '' || fT === d[0] || (fT === 'chua' && d[0] !== 'xong')
+        };
+      }).filter(function (c) { return c.viec.length || c.giuRong; });
+    }
+    var ten = ds.map(function (v) { return (v[COT] || '').trim() || CHUA_GHI; })
+      .filter(function (x, i, a) { return a.indexOf(x) === i; })
+      .sort(function (a, b) {
+        if (a === CHUA_GHI) return 1;
+        if (b === CHUA_GHI) return -1;
+        return a.localeCompare(b, 'vi');
+      });
+    return ten.map(function (t) {
+      return {
+        ten: t, mau: 'xanh', giuRong: false,
+        viec: ds.filter(function (v) { return ((v[COT] || '').trim() || CHUA_GHI) === t; })
+      };
+    });
+  }
+
+  function theViec(v) {
+    var tt = trangThai(v), n = soNgay(v.han), lop = 'l-xanh';
+    if (tt === 'qua-han') lop = 'l-do';
+    else if (tt === 'xong') lop = 'l-luc';
+    else if (n !== null && n >= 0 && n <= 7) lop = 'l-cam';
+
+    var chan = [];
+    if (COT !== 'nguoi' && v.nguoi) {
+      chan.push('<span class="vien ng">' + hoaHtml(v.nguoi) + '</span>');
+    }
+    if (v.han) {
+      var mauHan = '', chuHan = 'Hạn ' + ngayNgan(v.han);
+      if (tt !== 'xong' && n !== null) {
+        if (n < 0) { mauHan = ' do'; chuHan = 'Quá ' + Math.abs(n) + ' ngày'; }
+        else if (n === 0) { mauHan = ' do'; chuHan = 'Hạn hôm nay'; }
+        else if (n <= 7) { mauHan = ' cam'; chuHan = 'Còn ' + n + ' ngày'; }
+        else { chuHan = 'Hạn ' + ngayNgan(v.han) + ' · còn ' + n + ' ngày'; }
+      }
+      chan.push('<span class="vien han' + mauHan + '" title="Hạn ' + ngayVn(v.han) + '">' +
+        chuHan + '</span>');
+    } else {
+      chan.push('<span class="vien" title="Nhiệm vụ thường xuyên hoặc chưa đặt hạn">Không hạn</span>');
+    }
+    if (COT !== 'trang_thai') {
+      chan.push('<span class="nhan-tt ' + NHAN[tt][0] + '">' + NHAN[tt][1] + '</span>');
+    }
+    if (COT !== 'nhom' && v.nhom) {
+      chan.push('<span class="vien">' + hoaHtml(v.nhom) + '</span>');
     }
 
-    var nhan = {
-      'qua-han': ['tt-qua-han', 'Quá hạn'],
-      'dang-lam': ['tt-dang-lam', 'Đang làm'],
-      'cho': ['tt-cho', 'Chờ'],
-      'xong': ['tt-xong', 'Đã xong']
-    };
+    return '<article class="the-viec ' + lop + '">' +
+      '<div class="tieu">' +
+      (v.gap && tt !== 'xong' ? '<span class="co-gap" title="Việc gấp"></span>' : '') +
+      hoaHtml(v.viec) + '</div>' +
+      (v.ghi_chu ? '<div class="gc" title="' + hoaHtml(v.ghi_chu) + '">' +
+        hoaHtml(v.ghi_chu) + '</div>' : '') +
+      '<div class="chan-the">' + chan.join('') + '</div>' +
+      '</article>';
+  }
 
-    var h = '<table><caption>' + ds.length + ' đầu việc' +
-      (ds.length !== tong ? ' (lọc từ ' + tong + ')' : '') +
-      '</caption><thead><tr><th style="width:52px">TT</th><th>Việc</th>' +
+  function htmlKanban(ds) {
+    var cot = chiaCot(ds);
+    if (!cot.length) return '<div class="trong">Không có đầu việc nào khớp bộ lọc.</div>';
+    return '<div class="kanban">' + cot.map(function (c) {
+      return '<section class="cot ' + c.mau + '">' +
+        '<div class="dinh"><h3>' + hoaHtml(c.ten) + '</h3>' +
+        '<span class="dem">' + c.viec.length + '</span></div>' +
+        '<div class="than">' +
+        (c.viec.length ? c.viec.map(theViec).join('')
+                       : '<div class="cot-trong">Không có việc nào</div>') +
+        '</div></section>';
+    }).join('') + '</div>';
+  }
+
+  function htmlBang(ds) {
+    var h = '<table><thead><tr><th style="width:52px">TT</th><th>Việc</th>' +
       '<th style="width:160px">Người phụ trách</th><th style="width:126px">Hạn</th>' +
       '<th style="width:118px">Trạng thái</th><th style="width:150px">Mảng việc</th>' +
       '</tr></thead><tbody>';
@@ -492,10 +668,28 @@ h2.tieu-chieu{display:none}
           hoaHtml(v.viec) + (v.ghi_chu ? '<span class="gc">' + hoaHtml(v.ghi_chu) + '</span>' : '') + '</td>' +
         '<td>' + hoaHtml(v.nguoi || '—') + '</td>' +
         '<td class="han">' + ngayVn(v.han) + con + '</td>' +
-        '<td><span class="nhan-tt ' + nhan[tt][0] + '">' + nhan[tt][1] + '</span></td>' +
+        '<td><span class="nhan-tt ' + NHAN[tt][0] + '">' + NHAN[tt][1] + '</span></td>' +
         '<td>' + hoaHtml(v.nhom || '—') + '</td></tr>';
     });
-    $('#vung-viec').innerHTML = h + '</tbody></table>';
+    return h + '</tbody></table>';
+  }
+
+  function veViec() {
+    dayLoc();
+    var tong = (DL.dau_viec || []).length;
+    var ds = locViec();
+
+    $('#dong-dem').textContent = ds.length + ' đầu việc' +
+      (ds.length !== tong ? ' (lọc từ ' + tong + ')' : '');
+    $('#hop-cot').style.display = XEM === 'kanban' ? 'flex' : 'none';
+
+    var vv = $('#vung-viec');
+    vv.className = XEM === 'bang' ? 'xem-bang' : 'xem-kanban';
+    if (!ds.length) {
+      vv.innerHTML = '<div class="trong">Không có đầu việc nào khớp bộ lọc.</div>';
+      return;
+    }
+    vv.innerHTML = XEM === 'bang' ? htmlBang(ds) : htmlKanban(ds);
   }
 
   function tinhDat(kh, th, huong) {
@@ -558,6 +752,16 @@ h2.tieu-chieu{display:none}
     });
   }
 
+  function doiXem(x) {
+    XEM = x;
+    Array.prototype.forEach.call(document.querySelectorAll('#nhom-xem button'), function (b) {
+      if (b.getAttribute('data-xem') === x) b.classList.add('hoat');
+      else b.classList.remove('hoat');
+    });
+    try { localStorage.setItem(KHOA_XEM, JSON.stringify({ xem: XEM, cot: COT })); } catch (e) {}
+    if (DL) veViec();
+  }
+
   function batChieu() {
     dangChieu = !dangChieu;
     if (dangChieu) document.body.classList.add('chieu');
@@ -600,7 +804,15 @@ h2.tieu-chieu{display:none}
   $('#nut-tai').addEventListener('click', taiLai);
   $('#nut-dong').addEventListener('click', dong);
   ['#loc-nguoi', '#loc-nhom', '#loc-tt', '#loc-tim'].forEach(function (s) {
-    $(s).addEventListener('input', function () { veViec(); });
+    $(s).addEventListener('input', function () { if (DL) veViec(); });
+  });
+  $('#loc-cot').addEventListener('change', function () {
+    COT = $('#loc-cot').value;
+    try { localStorage.setItem(KHOA_XEM, JSON.stringify({ xem: XEM, cot: COT })); } catch (e) {}
+    if (DL) veViec();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#nhom-xem button'), function (b) {
+    b.addEventListener('click', function () { doiXem(b.getAttribute('data-xem')); });
   });
   Array.prototype.forEach.call(document.querySelectorAll('nav.the button'), function (b) {
     b.addEventListener('click', function () { doiThe(b.getAttribute('data-the')); });
@@ -608,6 +820,17 @@ h2.tieu-chieu{display:none}
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && dangChieu) batChieu();
   });
+
+  /* dạng xem đã chọn lần trước */
+  var xl = null;
+  try { xl = JSON.parse(localStorage.getItem(KHOA_XEM) || 'null'); } catch (e) {}
+  if (xl && (xl.xem === 'bang' || xl.xem === 'kanban')) {
+    COT = (xl.cot === 'nguoi' || xl.cot === 'nhom') ? xl.cot : 'trang_thai';
+    $('#loc-cot').value = COT;
+    doiXem(xl.xem);
+  } else {
+    doiXem('kanban');
+  }
 
   var luu = null;
   try { luu = JSON.parse(localStorage.getItem(KHOA_NHO) || 'null'); } catch (e) {}
