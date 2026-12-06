@@ -190,6 +190,17 @@ section.lop{display:flex;flex-direction:column;gap:12px}
   font:inherit;line-height:1.5;resize:vertical}
 .nhac-yk{font-size:12.5px;color:var(--chu-phu)}
 .hang-yk{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hang-btd{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.hang-btd label{display:flex;flex-direction:column;gap:3px}
+.o-btd-pt{width:96px;padding:7px 10px;border:1px solid var(--ke);border-radius:7px;font:inherit}
+.o-btd{width:100%;min-height:70px;padding:8px 10px;border:1px solid var(--ke);border-radius:7px;
+  font:inherit;line-height:1.5;resize:vertical}
+.mot-btd{border-left-color:#1C6B3C;background:#F2F7F3}
+.chip-ky{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;
+  background:#E8EFE9;color:#1C6B3C;border:1px solid #BFD6C6}
+.viec .sp{font-size:12px;color:var(--chu-2);margin-top:4px;line-height:1.4}
+.viec .sp b{color:var(--chu)}
+.viec .ct{font-size:11.5px;color:#8A2017;margin-top:3px;line-height:1.4}
 
 .hang-mang{display:grid;grid-template-columns:150px minmax(0,1fr) 108px;gap:10px;align-items:center}
 .hang-mang .ten{font-size:13px}
@@ -456,6 +467,7 @@ body.chieu h1{font-size:30px}
             <button data-xem="dieu-hanh">Điều hành</button>
             <button data-xem="kanban" class="hoat">Kanban</button>
             <button data-xem="danh-sach">Danh sách</button>
+            <button data-xem="viec-toi">Việc của tôi</button>
             <button data-xem="theo-doi">Tôi theo dõi</button>
           </div>
         </div>
@@ -500,6 +512,8 @@ body.chieu h1{font-size:30px}
           <input type="date" id="g-ngay-giao"></label>
         <label>Hạn hoàn thành
           <input type="date" id="g-han"></label>
+        <label>Giờ trong ngày hạn
+          <input type="time" id="g-gio-han"></label>
       </div>
       <label>Yêu cầu kết quả / ghi chú
         <input type="text" id="g-ghi-chu"></label>
@@ -521,6 +535,7 @@ body.chieu h1{font-size:30px}
   var KHOA_XEM = 'bangviec.pgdyenhoa.xem';
   var KHOA_CD = 'bangviec.pgdyenhoa.chidao';
   var KHOA_TOI = 'bangviec.pgdyenhoa.toila';
+  var KHOA_BTD = 'bangviec.pgdyenhoa.baotiendo';
   var KHOA_YK = 'bangviec.pgdyenhoa.ykien';
   var SAP_NGAY = 3;   /* "sắp đến hạn" = còn tối đa bấy nhiêu ngày (theo mẫu) */
   var LICH_NGAY = 10; /* lịch đến hạn bao nhiêu ngày tới */
@@ -529,6 +544,24 @@ body.chieu h1{font-size:30px}
   var dangChieu = false, hcChuyen = null, hcTai = null, theHienTai = 'viec';
   var XEM = 'kanban', LOC_NGUOI = null, LOC_TT = 'tat-ca', THU_GON = {};
   var TOI_LA = '', YK_NHAP = {};   /* ý kiến đang gõ, lưu trên máy người xem */
+  var BTD_NHAP = {};               /* báo tiến độ cán bộ đang gõ, cũng lưu trên máy họ */
+
+  /* Nhãn kỳ phải báo tiến độ — khớp quan-tri.html */
+  var TEN_KY = {
+    '': '', 'hang-ngay': 'Báo hằng ngày', 'hang-tuan': 'Báo hằng tuần',
+    'hai-lan-ngay': 'Báo hai lần mỗi ngày'
+  };
+
+  /* Hạn + giờ hạn. Giờ nằm ở TRƯỜNG RIÊNG gio_han, KHÔNG nhồi vào han:
+     docNgay() chặn cứng regex ngày, nhồi giờ vào là vỡ im lặng ~25 chỗ. */
+  function hanDay(v) {
+    if (!v.han) return '—';
+    return ngayNgan(v.han) + (v.gio_han ? ' ' + v.gio_han : '');
+  }
+  function hanDu(v) {
+    if (!v.han) return '—';
+    return ngayVn(v.han) + (v.gio_han ? ' ' + v.gio_han : '');
+  }
   var CHI_DAO = {};
 
   function $(s) { return document.querySelector(s); }
@@ -849,9 +882,14 @@ body.chieu h1{font-size:30px}
         (tt === 'xong' ? ' da-xong' : '') + '">' +
       '<div class="tren">' +
         '<span class="the-loai">' + hoa(v.nhom || 'Chưa xếp loại') + '</span>' + co +
+        (v.ky_bao_cao && TEN_KY[v.ky_bao_cao]
+          ? '<span class="chip-ky">' + hoa(TEN_KY[v.ky_bao_cao]) + '</span>' : '') +
       '</div>' +
       '<div class="tieu">' + hoa(v.viec) + '</div>' +
       '<div class="theo-doi">Theo dõi: ' + hoa(v.nguoi_theo_doi || '—') + '</div>' +
+      (v.san_pham ? '<div class="sp"><b>Phải nộp:</b> ' + hoa(v.san_pham) + '</div>' : '') +
+      (v.che_tai && tt !== 'xong'
+        ? '<div class="ct">Chế tài: ' + hoa(v.che_tai) + '</div>' : '') +
       (v.ghi_chu ? '<div class="gc" title="' + hoa(v.ghi_chu) + '">' + hoa(v.ghi_chu) + '</div>' : '') +
       '<div class="td"><div class="thanh"><i style="width:' + (td === null ? 0 : td) +
         '%;background:' + TT[tt].bar + '"></i></div>' +
@@ -862,7 +900,7 @@ body.chieu h1{font-size:30px}
                 '</span><span>' + hoa(tenNgan(ng)) + '</span>'
               : '<span style="font-size:12px;color:var(--chu-phu)">Chưa giao người</span>') +
         '</div>' +
-        '<div class="han"><b>' + (v.han ? 'Hạn ' + ngayNgan(v.han) : 'Không hạn') + '</b>' +
+        '<div class="han"><b>' + (v.han ? 'Hạn ' + hanDay(v) : 'Không hạn') + '</b>' +
           (lo ? '<span style="color:' + TT[tt].chu + '">' + lo + '</span>' : '') +
         '</div>' +
       '</div></article>';
@@ -922,7 +960,7 @@ body.chieu h1{font-size:30px}
         '<div class="o-ngay" style="background:' + (gan ? 'var(--sap-nen)' : 'var(--lam-nen)') +
           ';color:' + (gan ? 'var(--sap)' : 'var(--lam)') + '">' +
           '<div class="t">' + THU[docNgay(v.han).getDay()] + '</div>' +
-          '<div class="n">' + ngayNgan(v.han) + '</div></div>' +
+          '<div class="n">' + hanDay(v) + '</div></div>' +
         '<div class="giua"><div class="t">' + hoa(v.viec) + '</div>' +
           '<div class="p">' + hoa(v.nguoi || 'chưa giao người') +
           ' · đạt ' + (td === null ? '—' : td + '%') + '</div></div>' +
@@ -945,7 +983,7 @@ body.chieu h1{font-size:30px}
       return '<tr style="border-top:1px solid var(--ke-nhat);vertical-align:top">' +
         '<td style="padding:12px">' +
         '<div style="font-weight:600;font-size:13px">' + hoa(v.viec) + '</div>' +
-        '<div style="font-size:12px;color:var(--chu-phu)">Hạn ' + ngayVn(v.han) +
+        '<div style="font-size:12px;color:var(--chu-phu)">Hạn ' + hanDu(v) +
           ' · đạt ' + (td === null ? '—' : td + '%') + '</div></td>' +
         '<td style="padding:12px;font-size:13px">' + hoa(v.nguoi || '—') + '</td>' +
         '<td style="padding:12px;font-size:13px">' + hoa(v.nguoi_theo_doi || '—') + '</td>' +
@@ -1081,6 +1119,7 @@ body.chieu h1{font-size:30px}
           '<th style="width:95px">Hạn</th>' +
           '<th style="width:140px">Tiến độ</th>' +
           '<th style="width:120px">Trạng thái</th>' +
+          '<th style="width:170px">Phải nộp · kỳ báo cáo</th>' +
           '<th style="width:190px">Kết quả / vướng mắc</th>' +
           '</tr></thead><tbody>' +
           hang.map(function (v, i) {
@@ -1092,7 +1131,7 @@ body.chieu h1{font-size:30px}
               '<td>' + hoa(v.nhom || '—') + '</td>' +
               '<td>' + hoa(v.nguoi_theo_doi || '—') + '</td>' +
               '<td>' + (v.ngay_giao ? ngayNgan(v.ngay_giao) : '—') + '</td>' +
-              '<td><b>' + (v.han ? ngayNgan(v.han) : '—') + '</b>' +
+              '<td><b>' + hanDay(v) + '</b>' +
                 (lo ? '<div class="phu" style="color:' + TT[tt].chu + '">' + lo + '</div>' : '') + '</td>' +
               '<td><div style="display:flex;align-items:center;gap:8px">' +
                 '<div class="thanh" style="flex:1"><i style="width:' + (td === null ? 0 : td) +
@@ -1101,7 +1140,21 @@ body.chieu h1{font-size:30px}
                   (td === null ? '—' : td + '%') + '</span></div></td>' +
               '<td><span class="nhan ' + TT[tt].lop + '">' + TT[tt].ten + '</span>' +
                 '<div class="phu" style="margin-top:4px">' + hoa(TEN_GD[giaiDoan(v)]) + '</div></td>' +
+              '<td style="color:var(--chu-2)">' + (v.san_pham ? hoa(v.san_pham) : '—') +
+                (v.ky_bao_cao && TEN_KY[v.ky_bao_cao]
+                  ? '<div class="phu" style="margin-top:3px">' + hoa(TEN_KY[v.ky_bao_cao]) + '</div>' : '') +
+                (v.che_tai && tt !== 'xong'
+                  ? '<div class="phu" style="margin-top:3px;color:#8A2017">Chế tài: ' +
+                    hoa(v.che_tai) + '</div>' : '') + '</td>' +
               '<td style="color:var(--chu-2)">' + hoa(v.ghi_chu || '—') +
+                ((v.bao_tien_do || []).length
+                  ? '<div class="phu" style="margin-top:5px;border-top:1px dashed var(--ke);padding-top:5px">' +
+                    (v.bao_tien_do || []).map(function (b) {
+                      return '<b>' + hoa(b.nguoi || '') + ' báo' +
+                        (b.phan_tram === '' || b.phan_tram === undefined ? '' : ' ' + b.phan_tram + '%') +
+                        ':</b> ' + hoa(b.noi_dung || '');
+                    }).join('<br>') + '</div>'
+                  : '') +
                 ((v.y_kien || []).length
                   ? '<div class="phu" style="margin-top:5px;border-top:1px dashed var(--ke);padding-top:5px">' +
                     (v.y_kien || []).map(function (y) {
@@ -1139,15 +1192,118 @@ body.chieu h1{font-size:30px}
     return chips + '<div class="vung-ds">' + nhom + '</div>';
   }
 
-  function htmlTheoDoi() {
-    var ds = dsTheoDoi();
-    var chon = '<div class="chon-toi"><b>Tôi là</b>' +
+  /* Ô "Tôi là", dùng chung cho hai chế độ xem cá nhân */
+  function oToiLa(ds, nhac) {
+    var ten = ds.slice();
+    if (TOI_LA && ten.indexOf(TOI_LA) < 0) ten.push(TOI_LA);
+    return '<div class="chon-toi"><b>Tôi là</b>' +
       '<select id="chon-toi-la"><option value="">— chọn tên —</option>' +
-      ds.map(function (n) {
+      ten.map(function (n) {
         return '<option value="' + hoa(n) + '"' + (n === TOI_LA ? ' selected' : '') +
                '>' + hoa(n) + '</option>';
       }).join('') + '</select>' +
-      '<span class="nhac-yk">Chọn tên để thấy những việc anh, chị được giao theo dõi.</span></div>';
+      '<span class="nhac-yk">' + nhac + '</span></div>';
+  }
+
+  /* Phần cố định của một thẻ phiếu: dòng meta, phải nộp, chế tài, hai luồng đã xuất bản */
+  function thanPhieu(v, aiLaTieu) {
+    var tt = tinhTrang(v), td = tienDo(v), lo = loHan(v);
+    var meta = (aiLaTieu === 'nguoi'
+        ? 'Người theo dõi: <b>' + hoa(v.nguoi_theo_doi || '—') + '</b>'
+        : 'Cán bộ: <b>' + hoa(v.nguoi || '—') + '</b>') +
+      ' · Loại: ' + hoa(v.nhom || '—') +
+      ' · Hạn: <b>' + hanDay(v) + '</b>' +
+      (lo ? ' · <span style="color:' + TT[tt].chu + '">' + lo + '</span>' : '') +
+      ' · Tiến độ: ' + (td === null ? '—' : td + '%') +
+      (v.ky_bao_cao && TEN_KY[v.ky_bao_cao]
+        ? ' · <span class="chip-ky">' + hoa(TEN_KY[v.ky_bao_cao]) + '</span>' : '');
+
+    var yk = (v.y_kien || []).map(function (y) {
+      return '<div class="mot-yk"><div class="ai-yk">' + hoa(y.nguoi || '—') +
+        ' · ' + hoa(y.luc || '') + ' · ý kiến người theo dõi</div>' +
+        '<div class="noi-yk">' + hoa(y.noi_dung || '') + '</div></div>';
+    }).join('');
+    var btd = (v.bao_tien_do || []).map(function (b) {
+      return '<div class="mot-yk mot-btd"><div class="ai-yk">' + hoa(b.nguoi || '—') +
+        ' · ' + hoa(b.luc || '') +
+        (b.phan_tram === '' || b.phan_tram === undefined ? '' : ' · ' + b.phan_tram + '%') +
+        '</div><div class="noi-yk">' + hoa(b.noi_dung || '') + '</div></div>';
+    }).join('');
+
+    return {
+      dau: '<div class="dau"><div>' +
+        '<div class="ten-viec">' + (v.gap && tt !== 'xong' ? '● ' : '') + hoa(v.viec) + '</div>' +
+        '<div class="meta">' + meta + '</div></div>' +
+        '<span class="nhan ' + TT[tt].lop + '">' + TT[tt].ten + '</span></div>',
+      chung: (v.san_pham ? '<div class="nhac-yk"><b>Phải nộp:</b> ' + hoa(v.san_pham) + '</div>' : '') +
+        (v.che_tai && tt !== 'xong'
+          ? '<div class="nhac-yk" style="color:#8A2017">Chế tài: ' + hoa(v.che_tai) + '</div>' : '') +
+        '<div class="nhac-yk">Ghi chú trên bảng: ' + hoa(v.ghi_chu || '—') + '</div>' +
+        (btd ? '<div class="luong-yk">' + btd + '</div>' : '') +
+        (yk ? '<div class="luong-yk">' + yk + '</div>' : '')
+    };
+  }
+
+  /* ----- chế độ Việc của tôi: cán bộ tự báo tiến độ ----- */
+  function htmlViecToi() {
+    var chon = oToiLa(dsCanBo(), 'Chọn tên để thấy việc của mình và tự báo tiến độ.');
+
+    if (!TOI_LA) {
+      return '<div class="vung-td">' + chon +
+        '<div style="padding:28px;text-align:center;color:var(--chu-phu)">' +
+        'Chưa chọn tên.</div></div>';
+    }
+    var cua = ((DL && DL.dau_viec) || []).filter(function (v) {
+      return (v.nguoi || '').trim() === TOI_LA;
+    });
+    if (!cua.length) {
+      return '<div class="vung-td">' + chon +
+        '<div style="padding:28px;text-align:center;color:var(--chu-phu)">' +
+        'Không có đầu việc nào giao cho anh, chị.</div></div>';
+    }
+    cua.sort(function (a, b) {
+      var ta = tinhTrang(a) === 'tre' ? 0 : 1, tb2 = tinhTrang(b) === 'tre' ? 0 : 1;
+      if (ta !== tb2) return ta - tb2;
+      return (a.han || '9999').localeCompare(b.han || '9999');
+    });
+
+    var the = cua.map(function (v) {
+      var k = thanPhieu(v, 'nguoi_theo_doi');
+      var b = BTD_NHAP[v.viec] || {};
+      return '<div class="the-td">' + k.dau + '<div class="than">' + k.chung +
+        '<div class="hang-btd">' +
+          '<label class="nhac-yk">Tiến độ %' +
+            '<input class="o-btd-pt" data-btd-pt="' + hoa(v.viec) + '" type="number" ' +
+            'min="0" max="100" step="5" placeholder="—" value="' +
+            hoa(b.phan_tram === undefined ? '' : b.phan_tram) + '"></label>' +
+        '</div>' +
+        '<label class="nhac-yk" style="display:block">Báo cáo tiến độ, vướng mắc' +
+        '<textarea class="o-btd" data-btd="' + hoa(v.viec) + '" rows="3" ' +
+          'placeholder="Đã làm đến đâu, còn vướng gì, cần ai hỗ trợ…">' +
+          hoa(b.noi_dung || '') + '</textarea></label>' +
+        '<div class="nhac-yk" style="font-size:12px">Giai đoạn do Giám đốc chốt — ô này ' +
+          'để anh, chị báo tiến độ và vướng mắc.</div>' +
+        '</div></div>';
+    }).join('');
+
+    var n = demBTDChuaGui();
+    var gui = '<div class="hang-yk" style="padding:0 2px">' +
+      (coDiemNhan() ? '<button class="nut-chinh" id="nut-gui-btd">Gửi cho Giám đốc</button>' : '') +
+      '<button class="nut-nhe" id="nut-chep-btd">Chép báo cáo để gửi</button>' +
+      '<button class="nut-nhe" id="nut-tai-btd">Tải tệp báo cáo</button>' +
+      '<span class="nhac-yk" id="bao-btd">' + nhacBTD(n) + '</span></div>';
+
+    return '<div class="vung-td">' + chon + gui + the + '</div>';
+  }
+  function nhacBTD(n) {
+    return n
+      ? 'Đang có ' + n + ' báo cáo chưa gửi. Nội dung lưu trên máy này; gửi cho Giám đốc ' +
+        'thì mới lên bảng chung.'
+      : 'Gõ vào là tự lưu trên máy này. Gõ xong bấm Chép rồi gửi cho Giám đốc.';
+  }
+
+  function htmlTheoDoi() {
+    var chon = oToiLa(dsTheoDoi(), 'Chọn tên để thấy những việc anh, chị được giao theo dõi.');
 
     if (!TOI_LA) {
       return '<div class="vung-td">' + chon +
@@ -1171,32 +1327,18 @@ body.chieu h1{font-size:30px}
     });
 
     var the = cua.map(function (v) {
-      var tt = tinhTrang(v), td = tienDo(v), lo = loHan(v);
-      var cu = (v.y_kien || []).map(function (y) {
-        return '<div class="mot-yk"><div class="ai-yk">' + hoa(y.nguoi || '—') +
-          ' · ' + hoa(y.luc || '') + '</div>' +
-          '<div class="noi-yk">' + hoa(y.noi_dung || '') + '</div></div>';
-      }).join('');
-      var dang = YK_NHAP[v.viec] || '';
-      return '<div class="the-td"><div class="dau"><div>' +
-        '<div class="ten-viec">' + (v.gap && tt !== 'xong' ? '● ' : '') + hoa(v.viec) + '</div>' +
-        '<div class="meta">Cán bộ: <b>' + hoa(v.nguoi || '—') + '</b> · Loại: ' +
-          hoa(v.nhom || '—') + ' · Hạn: <b>' + (v.han ? ngayNgan(v.han) : '—') + '</b>' +
-          (lo ? ' · <span style="color:' + TT[tt].chu + '">' + lo + '</span>' : '') +
-          ' · Tiến độ: ' + (td === null ? '—' : td + '%') + '</div>' +
-        '</div><span class="nhan ' + TT[tt].lop + '">' + TT[tt].ten + '</span></div>' +
-        '<div class="than">' +
-        '<div class="nhac-yk">Kết quả, vướng mắc cán bộ báo: ' +
-          hoa(v.ghi_chu || '—') + '</div>' +
-        (cu ? '<div class="luong-yk">' + cu + '</div>' : '') +
+      var k = thanPhieu(v, 'nguoi');
+      return '<div class="the-td">' + k.dau + '<div class="than">' + k.chung +
         '<label class="nhac-yk" style="display:block">Ý kiến của người theo dõi' +
         '<textarea class="o-yk" data-yk="' + hoa(v.viec) + '" rows="3" ' +
-          'placeholder="Nhận xét, yêu cầu, hướng xử lý…">' + hoa(dang) + '</textarea></label>' +
+          'placeholder="Nhận xét, yêu cầu, hướng xử lý…">' +
+          hoa(YK_NHAP[v.viec] || '') + '</textarea></label>' +
         '</div></div>';
     }).join('');
 
     var n = demYKChuaGui();
     var gui = '<div class="hang-yk" style="padding:0 2px">' +
+      (coDiemNhan() ? '<button class="nut-chinh" id="nut-gui-yk">Gửi cho Giám đốc</button>' : '') +
       '<button class="nut-nhe" id="nut-chep-yk">Chép ý kiến để gửi</button>' +
       '<button class="nut-nhe" id="nut-tai-yk">Tải tệp ý kiến</button>' +
       '<span class="nhac-yk" id="bao-yk">' +
@@ -1210,8 +1352,9 @@ body.chieu h1{font-size:30px}
 
   function veXem() {
     var ds = theoNguoi();
-    $('#pham-vi').textContent = XEM === 'theo-doi'
-      ? (TOI_LA ? 'Người theo dõi: ' + TOI_LA : 'Chưa chọn tên')
+    $('#pham-vi').textContent =
+      XEM === 'theo-doi' ? (TOI_LA ? 'Người theo dõi: ' + TOI_LA : 'Chưa chọn tên')
+      : XEM === 'viec-toi' ? (TOI_LA ? 'Việc của: ' + TOI_LA : 'Chưa chọn tên')
       : (LOC_NGUOI ? 'Cán bộ: ' + LOC_NGUOI : 'Tất cả cán bộ') +
         ' · ' + (XEM === 'danh-sach' ? locTrangThai().length : ds.length) + ' việc';
     Array.prototype.forEach.call(document.querySelectorAll('#nhom-xem button'), function (b) {
@@ -1220,6 +1363,7 @@ body.chieu h1{font-size:30px}
     });
     var t = $('#than-xem');
     if (XEM === 'theo-doi') { t.innerHTML = htmlTheoDoi(); return; }
+    if (XEM === 'viec-toi') { t.innerHTML = htmlViecToi(); return; }
     if (!ds.length && XEM !== 'danh-sach') {
       t.innerHTML = '<div style="padding:32px;text-align:center;color:var(--chu-phu)">' +
         'Cán bộ này chưa có đầu việc nào.</div>';
@@ -1297,7 +1441,29 @@ body.chieu h1{font-size:30px}
   function napYK() {
     try { YK_NHAP = JSON.parse(localStorage.getItem(KHOA_YK) || '{}') || {}; }
     catch (e) { YK_NHAP = {}; }
+    try { BTD_NHAP = JSON.parse(localStorage.getItem(KHOA_BTD) || '{}') || {}; }
+    catch (e) { BTD_NHAP = {}; }
     try { TOI_LA = localStorage.getItem(KHOA_TOI) || ''; } catch (e) { TOI_LA = ''; }
+  }
+  function luuBTD() {
+    try { localStorage.setItem(KHOA_BTD, JSON.stringify(BTD_NHAP)); } catch (e) {}
+  }
+  function demBTDChuaGui() {
+    var n = 0;
+    for (var k in BTD_NHAP) {
+      var b = BTD_NHAP[k] || {};
+      if (String(b.noi_dung || '').trim() || String(b.phan_tram || '').trim()) n++;
+    }
+    return n;
+  }
+  function goiBTD() {
+    var muc = [];
+    ((DL && DL.dau_viec) || []).forEach(function (v) {
+      var b = BTD_NHAP[v.viec] || {};
+      var nd = String(b.noi_dung || '').trim(), pt = String(b.phan_tram || '').trim();
+      if (nd || pt) muc.push({ viec: v.viec, phan_tram: pt, noi_dung: nd });
+    });
+    return { loai: 'bao-viec', nguoi: TOI_LA, luc: lucNay(), muc: muc };
   }
   function luuYK() {
     try { localStorage.setItem(KHOA_YK, JSON.stringify(YK_NHAP)); } catch (e) {}
@@ -1364,8 +1530,11 @@ body.chieu h1{font-size:30px}
       nguoi_giao: $('#g-nguoi-giao').value,
       ngay_giao: $('#g-ngay-giao').value,
       han: $('#g-han').value,
+      gio_han: $('#g-gio-han') ? $('#g-gio-han').value : '',
       ghi_chu: $('#g-ghi-chu').value.trim(),
-      trang_thai: 'cho', gap: false, tien_do: ''
+      trang_thai: 'cho', gap: false, tien_do: '',
+      ky_bao_cao: '', san_pham: '', che_tai: '',
+      y_kien: [], bao_tien_do: []
     };
     if (!v.viec) {
       $('#kq-giao').innerHTML = '<div style="color:#8A2017">Chưa nhập nội dung công việc.</div>';
@@ -1541,8 +1710,103 @@ body.chieu h1{font-size:30px}
             'thì mới lên bảng chung.'
           : 'Ý kiến gõ vào tự lưu trên máy này. Gõ xong bấm Chép rồi gửi cho Giám đốc.';
       }
+      return;
+    }
+    /* cán bộ tự báo tiến độ: phần trăm và nội dung, cùng một mục theo tên việc */
+    var ten = null, truong = null;
+    if (el.classList && el.classList.contains('o-btd')) {
+      ten = el.getAttribute('data-btd'); truong = 'noi_dung';
+    } else if (el.classList && el.classList.contains('o-btd-pt')) {
+      ten = el.getAttribute('data-btd-pt'); truong = 'phan_tram';
+    }
+    if (ten !== null) {
+      if (!BTD_NHAP[ten]) BTD_NHAP[ten] = { phan_tram: '', noi_dung: '' };
+      BTD_NHAP[ten][truong] = el.value;
+      luuBTD();
+      var o = $('#bao-btd');
+      if (o) o.textContent = nhacBTD(demBTDChuaGui());
     }
   });
+
+  /* Gửi một gói ra ngoài: chép vào bộ nhớ tạm, hoặc tải tệp.
+     Chỉ báo xong TRONG nhánh thành công — trình duyệt chặn thì nói thẳng là chặn. */
+  /* Điểm nhận nằm trong phần dữ liệu ĐÃ MÃ HÓA, nên chỉ ai mở được bảng mới
+     lấy được địa chỉ. Không có thì trang không hiện nút Gửi — cán bộ vẫn dùng
+     Chép và Tải tệp như cũ, không ai bị kẹt. */
+  function coDiemNhan() {
+    var d = (DL && DL.diem_nhan) || null;
+    return !!(d && String(d.url || '').trim());
+  }
+
+  /* Gửi thẳng lên điểm nhận. Hai luật, đúng bài học lỗi xacGiao() ngày 05/12:
+     1. CHỈ báo gửi xong trong nhánh điểm nhận trả về ok — không báo xong ở
+        nhánh nào khác, kể cả khi fetch không ném lỗi.
+     2. Trượt thì nói trượt ở đâu VÀ chỉ sang nút Tải tệp, không để cán bộ
+        tưởng đã gửi rồi mà Giám đốc không bao giờ nhận được. */
+  function guiLen(g, bao, chu, nut) {
+    function noi(t, mau) { if (bao) { bao.textContent = t; bao.style.color = mau || ''; } }
+    if (!g.nguoi) { noi('Chưa chọn tên ở ô “Tôi là”.'); return; }
+    if (!g.muc.length) { noi('Chưa gõ ' + chu + ' nào.'); return; }
+    var d = DL.diem_nhan || {};
+    if (nut) { nut.disabled = true; nut.textContent = 'Đang gửi…'; }
+    noi('Đang gửi ' + g.muc.length + ' ' + chu + '…');
+    var goi = { bi_mat: String(d.bi_mat || ''), loai: g.loai, nguoi: g.nguoi,
+                luc: g.luc, muc: g.muc };
+    function xong() { if (nut) { nut.disabled = false; nut.textContent = 'Gửi cho Giám đốc'; } }
+    fetch(String(d.url), { method: 'POST',
+                           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                           body: JSON.stringify(goi) })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        xong();
+        var kq = null;
+        try { kq = JSON.parse(t); } catch (e) {}
+        if (kq && kq.ok) {
+          noi('Đã gửi ' + g.muc.length + ' ' + chu + ' lúc ' + lucNay().slice(11) +
+              '. Nội dung vẫn giữ trên máy này; gửi lại cũng không sao, Giám đốc ' +
+              'không nhận trùng.', '#1C6B3C');
+        } else {
+          var ly = (kq && kq.loi) ? String(kq.loi).replace(/\.+$/, '')
+                                  : 'điểm nhận trả về nội dung lạ';
+          noi('Chưa gửi được: ' + ly + '. Bấm Tải tệp ' + chu +
+              ' rồi gửi Giám đốc qua Zalo.', '#8A2017');
+        }
+      })
+      .catch(function (e) {
+        xong();
+        noi('Chưa gửi được (' + (e && e.message ? e.message : 'lỗi mạng') +
+            '). Bấm Tải tệp ' + chu + ' rồi gửi Giám đốc qua Zalo.', '#8A2017');
+      });
+  }
+
+  function guiGoi(g, bao, taiTep, tenLoai, chu) {
+    function noi(t) { if (bao) bao.textContent = t; }
+    if (!g.nguoi) { noi('Chưa chọn tên ở ô “Tôi là”.'); return; }
+    if (!g.muc.length) { noi('Chưa gõ ' + chu + ' nào.'); return; }
+    var json = JSON.stringify(g, null, 1);
+    if (taiTep) {
+      try {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+        a.download = tenLoai + '-' + g.nguoi.replace(/[^\p{L}\p{N}]+/gu, '-') + '-' +
+                     g.luc.slice(0, 10) + '.json';
+        document.body.appendChild(a); a.click(); a.remove();
+        noi('Đã tải tệp ' + chu + ' (' + g.muc.length + ' việc). Gửi tệp đó cho Giám đốc.');
+      } catch (e) {
+        noi('Không tải được tệp trên máy này. Bấm Chép rồi dán vào tin nhắn.');
+      }
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(json).then(function () {
+        noi('Đã chép ' + g.muc.length + ' ' + chu + ' vào bộ nhớ tạm. Dán vào tin nhắn gửi Giám đốc.');
+      }, function () {
+        noi('Trình duyệt không cho chép tự động — bấm Tải tệp ' + chu + '.');
+      });
+    } else {
+      noi('Trình duyệt không cho chép tự động — bấm Tải tệp ' + chu + '.');
+    }
+  }
 
   /* chọn tên người theo dõi, và hai nút gửi ý kiến */
   $('#than-xem').addEventListener('change', function (e) {
@@ -1554,31 +1818,14 @@ body.chieu h1{font-size:30px}
   });
   $('#than-xem').addEventListener('click', function (e) {
     var id = e.target && e.target.id;
-    if (id !== 'nut-chep-yk' && id !== 'nut-tai-yk') return;
-    var bao = $('#bao-yk');
-    var g = goiYK();
-    if (!g.nguoi) { if (bao) bao.textContent = 'Chưa chọn tên ở ô “Tôi là”.'; return; }
-    if (!g.muc.length) { if (bao) bao.textContent = 'Chưa gõ ý kiến nào.'; return; }
-    var json = JSON.stringify(g, null, 1);
-    if (id === 'nut-tai-yk') {
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
-      a.download = 'y-kien-' + g.nguoi.replace(/[^\p{L}\p{N}]+/gu, '-') + '-' +
-                   g.luc.slice(0, 10) + '.json';
-      document.body.appendChild(a); a.click(); a.remove();
-      if (bao) bao.textContent = 'Đã tải tệp ý kiến (' + g.muc.length +
-        ' việc). Gửi tệp đó cho Giám đốc.';
+    if (id === 'nut-gui-btd') { guiLen(goiBTD(), $('#bao-btd'), 'báo cáo', e.target); return; }
+    if (id === 'nut-gui-yk') { guiLen(goiYK(), $('#bao-yk'), 'ý kiến', e.target); return; }
+    if (id === 'nut-chep-btd' || id === 'nut-tai-btd') {
+      guiGoi(goiBTD(), $('#bao-btd'), id === 'nut-tai-btd', 'bao-viec', 'báo cáo');
       return;
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(json).then(function () {
-        if (bao) bao.textContent = 'Đã chép ' + g.muc.length +
-          ' ý kiến vào bộ nhớ tạm. Dán vào tin nhắn gửi Giám đốc.';
-      }, function () {
-        if (bao) bao.textContent = 'Trình duyệt không cho chép tự động — bấm Tải tệp ý kiến.';
-      });
-    } else {
-      if (bao) bao.textContent = 'Trình duyệt không cho chép tự động — bấm Tải tệp ý kiến.';
+    if (id === 'nut-chep-yk' || id === 'nut-tai-yk') {
+      guiGoi(goiYK(), $('#bao-yk'), id === 'nut-tai-yk', 'y-kien', 'ý kiến');
     }
   });
 
@@ -1594,7 +1841,7 @@ body.chieu h1{font-size:30px}
   /* dạng xem đã chọn lần trước */
   var xl = null;
   try { xl = JSON.parse(localStorage.getItem(KHOA_XEM) || 'null'); } catch (e) {}
-  if (xl && ['kanban', 'dieu-hanh', 'danh-sach', 'theo-doi'].indexOf(xl.xem) >= 0) XEM = xl.xem;
+  if (xl && ['kanban', 'dieu-hanh', 'danh-sach', 'theo-doi', 'viec-toi'].indexOf(xl.xem) >= 0) XEM = xl.xem;
   Array.prototype.forEach.call(document.querySelectorAll('#nhom-xem button'), function (b) {
     if (b.getAttribute('data-xem') === XEM) b.classList.add('hoat');
     else b.classList.remove('hoat');
