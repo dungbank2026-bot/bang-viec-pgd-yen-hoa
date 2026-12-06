@@ -309,6 +309,40 @@ section.lop{display:flex;flex-direction:column;gap:12px}
 #phu-giao input,#phu-giao select,#phu-giao textarea{padding:0 10px;min-height:44px;
   border:1px solid var(--ke);border-radius:6px;font-weight:400;background:#fff;width:100%}
 #phu-giao textarea{padding:10px;min-height:0;resize:vertical}
+/* ----- trao đổi tại từng đầu việc ----- */
+.nut-td{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 10px;
+  border:1px solid var(--ke);border-radius:999px;background:#fff;color:var(--chu);
+  font-size:12px;font-weight:600;cursor:pointer}
+.nut-td:hover{background:#f3ede3}
+.nut-td b{color:var(--chinh-dam)}
+.hang-td-mo{margin-top:8px;display:flex;justify-content:flex-end}
+#phu-td{position:fixed;inset:0;background:rgba(28,26,23,.45);display:none;
+  align-items:center;justify-content:center;padding:24px 16px;z-index:60}
+#phu-td.hien{display:flex}
+.hop-td{background:#fff;border-radius:12px;width:100%;max-width:640px;max-height:88vh;
+  display:flex;flex-direction:column;overflow:hidden}
+.dinh-td{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;
+  padding:18px 20px 12px;border-bottom:1px solid var(--ke)}
+.dinh-td h2{font-size:18px;color:var(--chinh-dam)}
+.viec-td{font-size:13px;color:var(--chu-phu);margin-top:2px}
+.luong-td{flex:1;overflow-y:auto;padding:14px 20px;display:flex;flex-direction:column;gap:10px;
+  background:#faf7f2;min-height:140px}
+.loi-td{background:#fff;border:1px solid var(--ke);border-radius:10px;padding:8px 11px;
+  max-width:88%;align-self:flex-start}
+.loi-td.cua-toi{align-self:flex-end;background:#eef5ef;border-color:#cfe0d4}
+.ai-td{font-size:11px;color:var(--chu-phu);margin-bottom:3px}
+.noi-td{font-size:14px;white-space:pre-wrap;word-break:break-word}
+.trong-td{color:var(--chu-phu);font-size:13px;text-align:center;padding:16px 0}
+.goc-td{padding:12px 20px 16px;border-top:1px solid var(--ke);display:flex;
+  flex-direction:column;gap:8px}
+.goc-td textarea{padding:9px 10px;border:1px solid var(--ke);border-radius:6px;
+  width:100%;resize:vertical;font:inherit}
+.ai-chon{display:flex;align-items:center;gap:8px;font-size:13px}
+.ai-chon select{min-height:34px;padding:0 8px;border:1px solid var(--ke);border-radius:6px}
+.hang-td{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.hang-td span{font-size:12px;margin-right:auto}
+.nhac-td{font-size:12px;color:#8A2017;background:#fdf3f1;border:1px solid #f0d8d3;
+  border-radius:6px;padding:7px 9px}
 .luoi-giao{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .hang-giao{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
 .nut-huy{min-height:44px;padding:0 18px;border:1px solid var(--ke);border-radius:8px;
@@ -494,6 +528,31 @@ body.chieu h1{font-size:30px}
   </footer>
 
   <!-- ---------- HỘP GIAO VIỆC MỚI ---------- -->
+  <div id="phu-td" role="dialog" aria-modal="true" aria-labelledby="tieu-td">
+    <div class="hop-td">
+      <div class="dinh-td">
+        <div>
+          <h2 id="tieu-td">Trao đổi</h2>
+          <div class="viec-td" id="td-ten-viec"></div>
+        </div>
+        <button type="button" class="nut-huy" id="nut-dong-td">Đóng</button>
+      </div>
+      <div class="luong-td" id="td-luong"></div>
+      <div class="goc-td">
+        <div class="nhac-td">Cả phòng đọc được luồng này. <b>Không ghi tên khách hàng,
+          số CCCD, số giấy chứng nhận hay số tài khoản.</b> Trang không có đăng nhập nên
+          tên người nói là tự khai — luồng này không dùng làm căn cứ chấm khoán.</div>
+        <div id="td-ai"></div>
+        <textarea id="td-o" rows="2" placeholder="Gõ lời trao đổi rồi bấm Gửi…"></textarea>
+        <div class="hang-td">
+          <span id="td-bao"></span>
+          <button type="button" class="nut-nhe" id="nut-td-lam-moi">Làm mới</button>
+          <button type="button" class="nut-chinh" id="nut-td-gui">Gửi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="phu-giao" role="dialog" aria-modal="true" aria-labelledby="tieu-giao">
     <form id="form-giao">
       <h2 id="tieu-giao">Giao việc mới</h2>
@@ -806,7 +865,7 @@ body.chieu h1{font-size:30px}
 
   /* ---------- vẽ ---------- */
 
-  function ve() { veDau(); veTong(); veCanBo(); veXem(); veChiTieu(); }
+  function ve() { veDau(); veTong(); veCanBo(); veXem(); veChiTieu(); batTraoDoi(); }
 
   function veDau() {
     $('#ten-dv').textContent = DL.don_vi || 'Bảng theo dõi giao việc';
@@ -903,7 +962,8 @@ body.chieu h1{font-size:30px}
         '<div class="han"><b>' + (v.han ? 'Hạn ' + hanDay(v) : 'Không hạn') + '</b>' +
           (lo ? '<span style="color:' + TT[tt].chu + '">' + lo + '</span>' : '') +
         '</div>' +
-      '</div></article>';
+      '</div>' + hangTD(v) +
+      '</article>';
   }
 
   /* ----- chế độ Kanban ----- */
@@ -1240,7 +1300,8 @@ body.chieu h1{font-size:30px}
           ? '<div class="nhac-yk" style="color:#8A2017">Chế tài: ' + hoa(v.che_tai) + '</div>' : '') +
         '<div class="nhac-yk">Ghi chú trên bảng: ' + hoa(v.ghi_chu || '—') + '</div>' +
         (btd ? '<div class="luong-yk">' + btd + '</div>' : '') +
-        (yk ? '<div class="luong-yk">' + yk + '</div>' : '')
+        (yk ? '<div class="luong-yk">' + yk + '</div>' : '') +
+        hangTD(v)
     };
   }
 
@@ -1641,6 +1702,11 @@ body.chieu h1{font-size:30px}
     hcTai = null; hcChuyen = null;
     if (dangChieu) batChieu();
     dongGiao();
+    /* Đóng bảng là dừng hẳn vòng hỏi và bỏ luồng khỏi bộ nhớ: máy dùng chung
+       thì người sau không được thấy lời của người trước. */
+    dongTD();
+    if (TD_NHIP) { clearInterval(TD_NHIP); TD_NHIP = null; }
+    TD_DEM = {}; TD_LUONG = {}; TD_MOC = '';
     $('#mk').value = '';
     $('#nho').checked = false;
     $('#bang').style.display = 'none';
@@ -1657,6 +1723,39 @@ body.chieu h1{font-size:30px}
   $('#nut-giao').addEventListener('click', moGiao);
   $('#nut-huy-giao').addEventListener('click', dongGiao);
   $('#nut-xac-giao').addEventListener('click', xacGiao);
+  /* ----- hộp trao đổi ----- */
+  $('#nut-dong-td').addEventListener('click', dongTD);
+  $('#nut-td-gui').addEventListener('click', guiLoiTD);
+  $('#nut-td-lam-moi').addEventListener('click', function () {
+    baoTD('Đang lấy…');
+    hoiTraoDoi(TD_MA ? [TD_MA] : []);
+  });
+  $('#phu-td').addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'phu-td') dongTD();
+  });
+  /* Tab ẩn thì vòng hỏi bỏ lượt cho nhẹ điểm nhận. Lúc quay lại phải hỏi ngay,
+     không bắt người ta ngồi nhìn con số cũ chờ hết một nhịp. */
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden || !DL || !coDiemNhan()) return;
+    hoiTraoDoi(TD_MA && !TD_LUONG[TD_MA] ? [TD_MA] : []);
+  });
+  $('#td-ai').addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'td-toi-la') {
+      TOI_LA = e.target.value;
+      luuToiLa();
+      veLuongTD();          /* vẽ lại để lời của mình nằm đúng bên phải */
+      baoTD('');
+    }
+  });
+  /* Ctrl+Enter gửi; Enter một mình vẫn xuống dòng, vì trao đổi công việc
+     hay phải viết vài dòng chứ không phải nhắn tin. */
+  $('#td-o').addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); guiLoiTD(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && TD_MA) dongTD();
+  });
+
   $('#phu-giao').addEventListener('click', function (e) {
     if (e.target === $('#phu-giao')) dongGiao();
   });
@@ -1736,6 +1835,240 @@ body.chieu h1{font-size:30px}
   function coDiemNhan() {
     var d = (DL && DL.diem_nhan) || null;
     return !!(d && String(d.url || '').trim());
+  }
+
+  /* ---------- Trao đổi tại từng đầu việc (anh Dũng chọn 07/12/2026) ----------
+     Cả phòng đọc được mọi luồng: ai mở được bảng là có bí mật, có bí mật là
+     đọc được. Bảng việc là bảng treo tường của phòng, không phải hộp thư riêng.
+
+     Hai điều phải nhớ khi sửa phần này:
+     1. Luồng treo vào `v.ma` — mã CỐ ĐỊNH của đầu việc — chứ KHÔNG treo vào
+        tên việc hay hạn. Trước 07/12 khóa là `tên việc + hạn`, sửa một chữ
+        trong tên là đứt cả luồng mà không báo gì.
+     2. Ô nhập chỉ được xóa trong nhánh điểm nhận trả về ok. Gửi trượt mà xóa
+        ô là người ta mất chữ vừa gõ — đúng bài học lỗi xacGiao() ngày 05/12. */
+
+  var TD_DEM = {}, TD_LUONG = {}, TD_MOC = '', TD_MA = '', TD_NHIP = null, TD_BAN = false;
+
+  function maViec(v) { return String((v && v.ma) || '').trim(); }
+
+  function goiDiemNhan(goi) {
+    var d = (DL && DL.diem_nhan) || {};
+    goi.bi_mat = String(d.bi_mat || '');
+    return fetch(String(d.url), {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(goi)
+    }).catch(function () {
+      /* fetch ném "Failed to fetch" bằng tiếng Anh cho mọi trục trặc mạng,
+         kể cả khi điểm nhận trả lời mà thiếu header CORS. Cán bộ đọc câu đó
+         không biết làm gì — nói bằng tiếng Việt, và nói đúng chỗ phải xem. */
+      throw new Error('không nối được tới điểm nhận (kiểm tra mạng, hoặc địa chỉ điểm nhận)');
+    }).then(function (r) { return r.text(); }).then(function (t) {
+      var o = null;
+      try { o = JSON.parse(t); } catch (e) {}
+      if (!o) throw new Error('điểm nhận trả về nội dung lạ');
+      if (!o.ok) throw new Error(String(o.loi || 'điểm nhận từ chối').replace(/\.+$/, ''));
+      return o;
+    });
+  }
+
+  /* Gộp lời mới vào luồng đã có, bỏ trùng. Hai máy cùng hỏi một lúc, hoặc
+     hỏi lại sau khi tự gửi, đều có thể mang về lời đã có sẵn. Điểm nhận trả cả
+     giây biên (>=) nên lần nào cũng có lời trùng — bỏ theo `id` điểm nhận cấp,
+     lùi về khuôn cũ cho lời ghi trước khi có `id`. */
+  function khoaLoi(l) {
+    return l && l.id ? 'id:' + l.id : (l.luc + '|' + l.nguoi + '|' + l.noi_dung);
+  }
+  function gopLoi(ma, ds) {
+    if (!Array.isArray(ds) || !ds.length) return;
+    var cu = TD_LUONG[ma] || [], co = {};
+    cu.forEach(function (l) { co[khoaLoi(l)] = 1; });
+    ds.forEach(function (l) {
+      var k = khoaLoi(l);
+      if (!co[k]) { cu.push(l); co[k] = 1; }
+    });
+    cu.sort(function (a, b) { return String(a.luc) < String(b.luc) ? -1 : 1; });
+    TD_LUONG[ma] = cu;
+  }
+
+  function hoiTraoDoi(dayDu) {
+    if (!coDiemNhan() || TD_BAN) return;
+    TD_BAN = true;
+    var hoi = dayDu || [];
+    goiDiemNhan({ loai: 'doc', tu: TD_MOC, day_du: hoi })
+      .then(function (kq) {
+        TD_BAN = false;
+        TD_MOC = kq.moc || TD_MOC;
+        TD_DEM = kq.dem || {};
+        var m;
+        for (m in (kq.du || {})) TD_LUONG[m] = kq.du[m];
+        /* Hỏi cả luồng mà điểm nhận không trả gì nghĩa là luồng RỖNG, không
+           phải hỏng. Ghi thành mảng rỗng để trang nói "chưa ai nói gì" thay vì
+           "chưa lấy được luồng" — hai câu đó bảo người ta làm hai việc khác hẳn. */
+        hoi.forEach(function (k) { if (!TD_LUONG[k]) TD_LUONG[k] = []; });
+        for (m in (kq.moi || {})) { if (TD_LUONG[m]) gopLoi(m, kq.moi[m]); }
+        veDemTD();
+        if (TD_MA) { veLuongTD(); baoTD(''); }
+      })
+      .catch(function (e) {
+        TD_BAN = false;
+        /* Hỏi hụt thì chỉ nói khi hộp đang mở — không quấy người đang xem bảng. */
+        if (TD_MA) {
+          /* Chưa có luồng trong tay thì đừng để khung đứng mãi ở "Đang lấy…":
+             câu đó bảo người ta chờ, mà có chờ nữa cũng không ra. */
+          if (!TD_LUONG[TD_MA]) veLuongTD('Chưa lấy được luồng — xem dòng đỏ bên dưới.');
+          baoTD('Chưa lấy được lời mới: ' + (e && e.message ? e.message : 'lỗi mạng') +
+                '. Bấm Làm mới để thử lại.', '#8A2017');
+        }
+      });
+  }
+
+  /* Cập nhật con số trên thẻ việc mà không vẽ lại cả bảng */
+  function veDemTD() {
+    var ds = document.querySelectorAll('[data-td-dem]');
+    for (var i = 0; i < ds.length; i++) {
+      var n = TD_DEM[ds[i].getAttribute('data-td-dem')] || 0;
+      ds[i].textContent = n ? String(n) : '';
+    }
+  }
+
+  /* Nút trao đổi gắn trên thẻ việc. Việc chưa có mã (tệp cũ chưa xuất bản lại)
+     thì KHÔNG hiện nút — thà thiếu nút còn hơn có nút bấm vào không chạy. */
+  function nutTD(v) {
+    var ma = maViec(v);
+    if (!coDiemNhan() || !ma) return '';
+    var n = TD_DEM[ma] || 0;
+    return '<button type="button" class="nut-td" data-td="' + hoa(ma) + '">Trao đổi' +
+      '<b data-td-dem="' + hoa(ma) + '">' + (n ? n : '') + '</b></button>';
+  }
+
+  /* Một hàng chứa nút, dùng chung cho thẻ Kanban và thẻ phiếu. Trả chuỗi rỗng
+     khi chưa có điểm nhận hoặc việc chưa có mã, nên gọi ở đâu cũng an toàn. */
+  function hangTD(v) {
+    var n = nutTD(v);
+    return n ? '<div class="hang-td-mo">' + n + '</div>' : '';
+  }
+
+  function baoTD(t, mau) {
+    var o = $('#td-bao');
+    if (o) { o.textContent = t || ''; o.style.color = mau || ''; }
+  }
+
+  /* Ai có thể nói trong luồng. KHÁC dsCanBo(): hàm đó chỉ trả người ĐƯỢC GIAO
+     việc, nên Giám đốc — người giao chứ không thực hiện — không có tên để chọn,
+     mà anh mới là người cần nói nhiều nhất. Gom cả danh sách cán bộ, người theo
+     dõi và người giao. */
+  function dsNguoiNoi() {
+    var ra = [];
+    function them(n) {
+      n = String(n || '').trim();
+      if (n && ra.indexOf(n) < 0) ra.push(n);
+    }
+    ((DL && DL.can_bo) || []).forEach(function (c) { them(c && c.ten); });
+    ((DL && DL.dau_viec) || []).forEach(function (v) {
+      them(v.nguoi); them(v.nguoi_theo_doi); them(v.nguoi_giao);
+    });
+    return ra.sort(function (a, b) { return a.localeCompare(b, 'vi'); });
+  }
+
+  function veAiTD() {
+    var ten = dsNguoiNoi();
+    if (TOI_LA && ten.indexOf(TOI_LA) < 0) ten.push(TOI_LA);
+    $('#td-ai').innerHTML = '<label class="ai-chon"><b>Tôi là</b>' +
+      '<select id="td-toi-la"><option value="">— chọn tên —</option>' +
+      ten.map(function (n) {
+        return '<option value="' + hoa(n) + '"' + (n === TOI_LA ? ' selected' : '') +
+               '>' + hoa(n) + '</option>';
+      }).join('') + '</select></label>';
+  }
+
+  function veLuongTD(nhac) {
+    var o = $('#td-luong'), ds = TD_LUONG[TD_MA];
+    if (!ds) {
+      o.innerHTML = '<div class="trong-td">' + hoa(nhac || 'Chưa lấy được luồng.') + '</div>';
+      return;
+    }
+    if (!ds.length) {
+      o.innerHTML = '<div class="trong-td">Chưa ai nói gì ở đầu việc này.</div>';
+      return;
+    }
+    var duoi = o.scrollHeight - o.scrollTop - o.clientHeight < 40;
+    o.innerHTML = ds.map(function (l) {
+      return '<div class="loi-td' + (TOI_LA && l.nguoi === TOI_LA ? ' cua-toi' : '') + '">' +
+        '<div class="ai-td">' + hoa(l.nguoi || '—') + ' · ' + hoa(l.luc || '') + '</div>' +
+        '<div class="noi-td">' + hoa(l.noi_dung || '') + '</div></div>';
+    }).join('');
+    if (duoi) o.scrollTop = o.scrollHeight;
+  }
+
+  function timViec(ma) {
+    var ds = (DL && DL.dau_viec) || [];
+    for (var i = 0; i < ds.length; i++) { if (maViec(ds[i]) === ma) return ds[i]; }
+    return null;
+  }
+
+  function moTD(ma) {
+    var v = timViec(ma);
+    TD_MA = ma;
+    $('#td-ten-viec').textContent = v ? (v.viec || '') : '';
+    $('#phu-td').classList.add('hien');
+    veAiTD();
+    baoTD('');
+    veLuongTD('Đang lấy luồng trao đổi…');
+    hoiTraoDoi([ma]);
+    nhipTD();
+    var o = $('#td-o');
+    if (o) o.focus();
+  }
+
+  function dongTD() {
+    TD_MA = '';
+    $('#phu-td').classList.remove('hien');
+    nhipTD();
+  }
+
+  function guiLoiTD() {
+    var o = $('#td-o'), loi = (o.value || '').trim(), nut = $('#nut-td-gui');
+    if (!TOI_LA) { baoTD('Chưa chọn tên ở ô “Tôi là”.', '#8A2017'); return; }
+    if (!loi) { baoTD('Chưa gõ gì.', '#8A2017'); return; }
+    nut.disabled = true; nut.textContent = 'Đang gửi…';
+    baoTD('Đang gửi…');
+    goiDiemNhan({ loai: 'noi', ma: TD_MA, nguoi: TOI_LA, noi_dung: loi })
+      .then(function () {
+        nut.disabled = false; nut.textContent = 'Gửi';
+        o.value = '';                 /* chỉ xóa ô khi điểm nhận đã nhận thật */
+        baoTD('');
+        hoiTraoDoi(TD_LUONG[TD_MA] ? [] : [TD_MA]);
+      })
+      .catch(function (e) {
+        nut.disabled = false; nut.textContent = 'Gửi';
+        baoTD('Chưa gửi được: ' + (e && e.message ? e.message : 'lỗi mạng') +
+              '. Lời vẫn còn trong ô, bấm Gửi lại được.', '#8A2017');
+      });
+  }
+
+  /* Hỏi lại theo chu kỳ: 20 giây khi đang mở một luồng, 90 giây khi chỉ xem bảng.
+     Tab ẩn thì bỏ lượt — không tiêu lượt chạy của điểm nhận một cách vô ích. */
+  function nhipTD() {
+    if (TD_NHIP) { clearInterval(TD_NHIP); TD_NHIP = null; }
+    if (!coDiemNhan() || !DL) return;
+    TD_NHIP = setInterval(function () {
+      if (document.hidden) return;
+      hoiTraoDoi(TD_MA && !TD_LUONG[TD_MA] ? [TD_MA] : []);
+    }, TD_MA ? 20000 : 90000);
+  }
+
+  /* Gọi lại mỗi lần vẽ bảng. KHÔNG xóa TD_MA, TD_LUONG, TD_DEM ở đây: `taiLai()`
+     tải lại tệp 5 phút một lần rồi gọi `ve()`, nếu xóa thì hộp trao đổi đang mở
+     mất mã việc và đứng im — người ta vẫn thấy hộp, vẫn thấy con số trên thẻ
+     tăng, mà lời mới không bao giờ hiện. Việc dọn sạch là của `dong()`. */
+  function batTraoDoi() {
+    if (!coDiemNhan()) { nhipTD(); return; }
+    veDemTD();
+    if (TD_MA) veLuongTD();
+    hoiTraoDoi(TD_MA && !TD_LUONG[TD_MA] ? [TD_MA] : []);
+    nhipTD();
   }
 
   /* Gửi thẳng lên điểm nhận. Hai luật, đúng bài học lỗi xacGiao() ngày 05/12:
@@ -1818,6 +2151,9 @@ body.chieu h1{font-size:30px}
   });
   $('#than-xem').addEventListener('click', function (e) {
     var id = e.target && e.target.id;
+    /* closest: bấm trúng con số trong nút cũng phải mở được luồng */
+    var nut = (e.target && e.target.closest) ? e.target.closest('[data-td]') : null;
+    if (nut) { moTD(nut.getAttribute('data-td')); return; }
     if (id === 'nut-gui-btd') { guiLen(goiBTD(), $('#bao-btd'), 'báo cáo', e.target); return; }
     if (id === 'nut-gui-yk') { guiLen(goiYK(), $('#bao-yk'), 'ý kiến', e.target); return; }
     if (id === 'nut-chep-btd' || id === 'nut-tai-btd') {
