@@ -171,6 +171,25 @@ section.lop{display:flex;flex-direction:column;gap:12px}
 .hop-xl > .dinh .lo{font-size:12px;color:var(--chu-phu)}
 .cuon-ngang{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .o-chi-dao{width:100%;min-height:44px;padding:0 10px;border:1px solid var(--ke);border-radius:6px}
+/* ====== Việc tôi theo dõi ====== */
+.vung-td{display:flex;flex-direction:column;gap:14px;padding:16px}
+.chon-toi{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;
+  background:var(--nen-2);border:1px solid var(--ke);border-radius:10px}
+.chon-toi select{padding:7px 10px;border:1px solid var(--ke);border-radius:7px;font:inherit;min-width:220px}
+.the-td{border:1px solid var(--ke);border-radius:10px;overflow:hidden;background:#fff}
+.the-td>.dau{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;
+  padding:12px 14px;background:var(--nen-2);border-bottom:1px solid var(--ke)}
+.the-td .ten-viec{font-weight:600;line-height:1.4}
+.the-td .meta{font-size:12.5px;color:var(--chu-phu);margin-top:4px}
+.the-td>.than{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.luong-yk{display:flex;flex-direction:column;gap:8px}
+.mot-yk{border-left:3px solid var(--chinh);padding:6px 10px;background:var(--nen-2);border-radius:0 6px 6px 0}
+.mot-yk .ai-yk{font-size:12px;font-weight:600;color:var(--chinh-dam)}
+.mot-yk .noi-yk{font-size:13.5px;line-height:1.5;white-space:pre-wrap}
+.o-yk{width:100%;min-height:70px;padding:8px 10px;border:1px solid var(--ke);border-radius:7px;
+  font:inherit;line-height:1.5;resize:vertical}
+.nhac-yk{font-size:12.5px;color:var(--chu-phu)}
+.hang-yk{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
 .hang-mang{display:grid;grid-template-columns:150px minmax(0,1fr) 108px;gap:10px;align-items:center}
 .hang-mang .ten{font-size:13px}
@@ -263,6 +282,11 @@ section.lop{display:flex;flex-direction:column;gap:12px}
 .n-cho{color:var(--cho);background:var(--nen-phu)}
 
 /* ====== Hộp giao việc mới ====== */
+.hang-phieu{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.hang-phieu .nut-nhe{padding:6px 12px;font-size:13px;border:1px solid #c9bfae;border-radius:7px;
+  background:#fff;cursor:pointer;font-family:inherit}
+.hang-phieu .nut-nhe:hover{background:#f3ede3}
+.hang-phieu span{font-size:13px}
 #phu-giao{position:fixed;inset:0;background:rgba(28,26,23,.45);display:none;
   align-items:flex-start;justify-content:center;padding:48px 16px;overflow-y:auto;z-index:50}
 #phu-giao.hien{display:flex}
@@ -432,6 +456,7 @@ body.chieu h1{font-size:30px}
             <button data-xem="dieu-hanh">Điều hành</button>
             <button data-xem="kanban" class="hoat">Kanban</button>
             <button data-xem="danh-sach">Danh sách</button>
+            <button data-xem="theo-doi">Tôi theo dõi</button>
           </div>
         </div>
         <div id="than-xem"></div>
@@ -495,12 +520,15 @@ body.chieu h1{font-size:30px}
   var KHOA_NHO = 'bangviec.pgdyenhoa.phien';
   var KHOA_XEM = 'bangviec.pgdyenhoa.xem';
   var KHOA_CD = 'bangviec.pgdyenhoa.chidao';
+  var KHOA_TOI = 'bangviec.pgdyenhoa.toila';
+  var KHOA_YK = 'bangviec.pgdyenhoa.ykien';
   var SAP_NGAY = 3;   /* "sắp đến hạn" = còn tối đa bấy nhiêu ngày (theo mẫu) */
   var LICH_NGAY = 10; /* lịch đến hạn bao nhiêu ngày tới */
 
   var DL = null, VAI = 'canbo', MK = null;
   var dangChieu = false, hcChuyen = null, hcTai = null, theHienTai = 'viec';
   var XEM = 'kanban', LOC_NGUOI = null, LOC_TT = 'tat-ca', THU_GON = {};
+  var TOI_LA = '', YK_NHAP = {};   /* ý kiến đang gõ, lưu trên máy người xem */
   var CHI_DAO = {};
 
   function $(s) { return document.querySelector(s); }
@@ -1073,7 +1101,13 @@ body.chieu h1{font-size:30px}
                   (td === null ? '—' : td + '%') + '</span></div></td>' +
               '<td><span class="nhan ' + TT[tt].lop + '">' + TT[tt].ten + '</span>' +
                 '<div class="phu" style="margin-top:4px">' + hoa(TEN_GD[giaiDoan(v)]) + '</div></td>' +
-              '<td style="color:var(--chu-2)">' + hoa(v.ghi_chu || '—') + '</td>' +
+              '<td style="color:var(--chu-2)">' + hoa(v.ghi_chu || '—') +
+                ((v.y_kien || []).length
+                  ? '<div class="phu" style="margin-top:5px;border-top:1px dashed var(--ke);padding-top:5px">' +
+                    (v.y_kien || []).map(function (y) {
+                      return '<b>' + hoa(y.nguoi || '') + ':</b> ' + hoa(y.noi_dung || '');
+                    }).join('<br>') + '</div>'
+                  : '') + '</td>' +
               '</tr>';
           }).join('') + '</tbody></table></div>'
         : '<div style="padding:16px;font-size:13px;color:var(--chu-phu)">' +
@@ -1105,15 +1139,87 @@ body.chieu h1{font-size:30px}
     return chips + '<div class="vung-ds">' + nhom + '</div>';
   }
 
+  function htmlTheoDoi() {
+    var ds = dsTheoDoi();
+    var chon = '<div class="chon-toi"><b>Tôi là</b>' +
+      '<select id="chon-toi-la"><option value="">— chọn tên —</option>' +
+      ds.map(function (n) {
+        return '<option value="' + hoa(n) + '"' + (n === TOI_LA ? ' selected' : '') +
+               '>' + hoa(n) + '</option>';
+      }).join('') + '</select>' +
+      '<span class="nhac-yk">Chọn tên để thấy những việc anh, chị được giao theo dõi.</span></div>';
+
+    if (!TOI_LA) {
+      return '<div class="vung-td">' + chon +
+        '<div style="padding:28px;text-align:center;color:var(--chu-phu)">' +
+        'Chưa chọn tên.</div></div>';
+    }
+
+    var cua = ((DL && DL.dau_viec) || []).filter(function (v) {
+      return (v.nguoi_theo_doi || '').trim() === TOI_LA;
+    });
+    if (!cua.length) {
+      return '<div class="vung-td">' + chon +
+        '<div style="padding:28px;text-align:center;color:var(--chu-phu)">' +
+        'Không có đầu việc nào ghi anh, chị là người theo dõi.</div></div>';
+    }
+
+    cua.sort(function (a, b) {
+      var ta = tinhTrang(a) === 'tre' ? 0 : 1, tb2 = tinhTrang(b) === 'tre' ? 0 : 1;
+      if (ta !== tb2) return ta - tb2;
+      return (a.han || '9999').localeCompare(b.han || '9999');
+    });
+
+    var the = cua.map(function (v) {
+      var tt = tinhTrang(v), td = tienDo(v), lo = loHan(v);
+      var cu = (v.y_kien || []).map(function (y) {
+        return '<div class="mot-yk"><div class="ai-yk">' + hoa(y.nguoi || '—') +
+          ' · ' + hoa(y.luc || '') + '</div>' +
+          '<div class="noi-yk">' + hoa(y.noi_dung || '') + '</div></div>';
+      }).join('');
+      var dang = YK_NHAP[v.viec] || '';
+      return '<div class="the-td"><div class="dau"><div>' +
+        '<div class="ten-viec">' + (v.gap && tt !== 'xong' ? '● ' : '') + hoa(v.viec) + '</div>' +
+        '<div class="meta">Cán bộ: <b>' + hoa(v.nguoi || '—') + '</b> · Loại: ' +
+          hoa(v.nhom || '—') + ' · Hạn: <b>' + (v.han ? ngayNgan(v.han) : '—') + '</b>' +
+          (lo ? ' · <span style="color:' + TT[tt].chu + '">' + lo + '</span>' : '') +
+          ' · Tiến độ: ' + (td === null ? '—' : td + '%') + '</div>' +
+        '</div><span class="nhan ' + TT[tt].lop + '">' + TT[tt].ten + '</span></div>' +
+        '<div class="than">' +
+        '<div class="nhac-yk">Kết quả, vướng mắc cán bộ báo: ' +
+          hoa(v.ghi_chu || '—') + '</div>' +
+        (cu ? '<div class="luong-yk">' + cu + '</div>' : '') +
+        '<label class="nhac-yk" style="display:block">Ý kiến của người theo dõi' +
+        '<textarea class="o-yk" data-yk="' + hoa(v.viec) + '" rows="3" ' +
+          'placeholder="Nhận xét, yêu cầu, hướng xử lý…">' + hoa(dang) + '</textarea></label>' +
+        '</div></div>';
+    }).join('');
+
+    var n = demYKChuaGui();
+    var gui = '<div class="hang-yk" style="padding:0 2px">' +
+      '<button class="nut-nhe" id="nut-chep-yk">Chép ý kiến để gửi</button>' +
+      '<button class="nut-nhe" id="nut-tai-yk">Tải tệp ý kiến</button>' +
+      '<span class="nhac-yk" id="bao-yk">' +
+        (n ? 'Đang có ' + n + ' ý kiến chưa gửi. Ý kiến lưu trên máy này; gửi cho Giám đốc ' +
+             'thì mới lên bảng chung.'
+           : 'Ý kiến gõ vào tự lưu trên máy này. Gõ xong bấm Chép rồi gửi cho Giám đốc.') +
+      '</span></div>';
+
+    return '<div class="vung-td">' + chon + gui + the + '</div>';
+  }
+
   function veXem() {
     var ds = theoNguoi();
-    $('#pham-vi').textContent = (LOC_NGUOI ? 'Cán bộ: ' + LOC_NGUOI : 'Tất cả cán bộ') +
-      ' · ' + (XEM === 'danh-sach' ? locTrangThai().length : ds.length) + ' việc';
+    $('#pham-vi').textContent = XEM === 'theo-doi'
+      ? (TOI_LA ? 'Người theo dõi: ' + TOI_LA : 'Chưa chọn tên')
+      : (LOC_NGUOI ? 'Cán bộ: ' + LOC_NGUOI : 'Tất cả cán bộ') +
+        ' · ' + (XEM === 'danh-sach' ? locTrangThai().length : ds.length) + ' việc';
     Array.prototype.forEach.call(document.querySelectorAll('#nhom-xem button'), function (b) {
       if (b.getAttribute('data-xem') === XEM) b.classList.add('hoat');
       else b.classList.remove('hoat');
     });
     var t = $('#than-xem');
+    if (XEM === 'theo-doi') { t.innerHTML = htmlTheoDoi(); return; }
     if (!ds.length && XEM !== 'danh-sach') {
       t.innerHTML = '<div style="padding:32px;text-align:center;color:var(--chu-phu)">' +
         'Cán bộ này chưa có đầu việc nào.</div>';
@@ -1188,6 +1294,42 @@ body.chieu h1{font-size:30px}
     try { CHI_DAO = JSON.parse(localStorage.getItem(KHOA_CD) || '{}') || {}; }
     catch (e) { CHI_DAO = {}; }
   }
+  function napYK() {
+    try { YK_NHAP = JSON.parse(localStorage.getItem(KHOA_YK) || '{}') || {}; }
+    catch (e) { YK_NHAP = {}; }
+    try { TOI_LA = localStorage.getItem(KHOA_TOI) || ''; } catch (e) { TOI_LA = ''; }
+  }
+  function luuYK() {
+    try { localStorage.setItem(KHOA_YK, JSON.stringify(YK_NHAP)); } catch (e) {}
+  }
+  function luuToiLa() {
+    try { localStorage.setItem(KHOA_TOI, TOI_LA); } catch (e) {}
+  }
+  function demYKChuaGui() {
+    var n = 0;
+    for (var k in YK_NHAP) { if ((YK_NHAP[k] || '').trim()) n++; }
+    return n;
+  }
+  function lucNay() {
+    /* giờ của máy người xem, không phải giờ UTC */
+    var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) +
+           ' ' + z(d.getHours()) + ':' + z(d.getMinutes());
+  }
+  function goiYK() {
+    var muc = [];
+    ((DL && DL.dau_viec) || []).forEach(function (v) {
+      var t = (YK_NHAP[v.viec] || '').trim();
+      if (t) muc.push({ viec: v.viec, noi_dung: t });
+    });
+    return {
+      loai: 'y-kien',
+      nguoi: TOI_LA,
+      luc: lucNay(),
+      muc: muc
+    };
+  }
+
   function luuChiDao() {
     try { localStorage.setItem(KHOA_CD, JSON.stringify(CHI_DAO)); } catch (e) {}
   }
@@ -1231,18 +1373,56 @@ body.chieu h1{font-size:30px}
       return;
     }
     var json = JSON.stringify(v, null, 1);
-    $('#kq-giao').innerHTML = '<div class="ok"><b>Đã soạn xong đầu việc.</b> Trang của cán bộ ' +
-      'chỉ đọc — dữ liệu nằm trong tệp đã mã hóa trên mạng, nên việc mới phải vào bảng qua ' +
-      '<b>trang quản trị</b>. Nội dung dưới đây đã chép vào bộ nhớ tạm, dán vào ô ' +
-      '<i>Thêm đầu việc</i> hoặc gửi cho người lập bảng.' +
-      '<textarea readonly id="json-giao" style="width:100%">' + hoa(json) + '</textarea></div>';
+    $('#kq-giao').innerHTML = '<div class="ok"><b>Đã soạn xong phiếu giao việc.</b> ' +
+      'Trang này chỉ đọc — dữ liệu nằm trong tệp đã mã hóa trên mạng, nên việc mới phải vào bảng ' +
+      'qua <b>trang quản trị</b> (<i>quan-tri.html</i>): mở trang đó, bấm <b>Dán phiếu giao việc</b>, ' +
+      'dán nội dung dưới đây, bấm <b>Đưa vào bảng</b> rồi xuất bản lại.' +
+      '<textarea readonly id="json-giao" style="width:100%">' + hoa(json) + '</textarea>' +
+      '<div class="hang-phieu">' +
+      '<button type="button" class="nut-nhe" id="nut-chep-phieu">Chép phiếu</button>' +
+      '<button type="button" class="nut-nhe" id="nut-tai-phieu">Tải tệp phiếu</button>' +
+      '<span id="bao-chep"></span></div></div>';
+
     var ta = $('#json-giao');
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(json).catch(function () {});
-    } else if (ta) {
-      ta.focus(); ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
+    if (ta) {
+      ta.addEventListener('focus', function () { ta.select(); });
+      ta.addEventListener('click', function () { ta.select(); });
     }
+    var bao = $('#bao-chep');
+    function noi(t, ok) {
+      bao.textContent = t;
+      bao.style.color = ok ? '#1C6B3C' : '#8A2017';
+    }
+    function chep() {
+      // Khong bao "da chep" truoc khi chep that su xong — truoc day bao nham o day.
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(json).then(function () {
+          noi('Đã chép vào bộ nhớ tạm.', true);
+        }, function () { chepCu(); });
+      } else { chepCu(); }
+    }
+    function chepCu() {
+      var xong = false;
+      try { ta.focus(); ta.select(); xong = document.execCommand('copy'); } catch (e) { xong = false; }
+      if (xong) noi('Đã chép vào bộ nhớ tạm.', true);
+      else noi('Trình duyệt không cho chép tự động. Bấm vào ô trên rồi nhấn Ctrl+C, hoặc bấm Tải tệp phiếu.', false);
+    }
+    function tai() {
+      try {
+        var ten = 'phieu-giao-viec-' + (v.ngay_giao || 'moi') + '.json';
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+        a.download = ten;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        noi('Đã tải tệp ' + ten + ' về máy.', true);
+      } catch (e) {
+        noi('Không tải được tệp. Bấm vào ô trên rồi nhấn Ctrl+C.', false);
+      }
+    }
+    $('#nut-chep-phieu').addEventListener('click', chep);
+    $('#nut-tai-phieu').addEventListener('click', tai);
+    chep();
   }
 
   /* ---------- điều khiển ---------- */
@@ -1348,6 +1528,57 @@ body.chieu h1{font-size:30px}
     if (el.classList && el.classList.contains('o-chi-dao')) {
       CHI_DAO[el.getAttribute('data-cd')] = el.value;
       luuChiDao();
+      return;
+    }
+    if (el.classList && el.classList.contains('o-yk')) {
+      YK_NHAP[el.getAttribute('data-yk')] = el.value;
+      luuYK();
+      var b = $('#bao-yk');
+      if (b) {
+        var n = demYKChuaGui();
+        b.textContent = n
+          ? 'Đang có ' + n + ' ý kiến chưa gửi. Ý kiến lưu trên máy này; gửi cho Giám đốc ' +
+            'thì mới lên bảng chung.'
+          : 'Ý kiến gõ vào tự lưu trên máy này. Gõ xong bấm Chép rồi gửi cho Giám đốc.';
+      }
+    }
+  });
+
+  /* chọn tên người theo dõi, và hai nút gửi ý kiến */
+  $('#than-xem').addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'chon-toi-la') {
+      TOI_LA = e.target.value;
+      luuToiLa();
+      veXem();
+    }
+  });
+  $('#than-xem').addEventListener('click', function (e) {
+    var id = e.target && e.target.id;
+    if (id !== 'nut-chep-yk' && id !== 'nut-tai-yk') return;
+    var bao = $('#bao-yk');
+    var g = goiYK();
+    if (!g.nguoi) { if (bao) bao.textContent = 'Chưa chọn tên ở ô “Tôi là”.'; return; }
+    if (!g.muc.length) { if (bao) bao.textContent = 'Chưa gõ ý kiến nào.'; return; }
+    var json = JSON.stringify(g, null, 1);
+    if (id === 'nut-tai-yk') {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+      a.download = 'y-kien-' + g.nguoi.replace(/[^\p{L}\p{N}]+/gu, '-') + '-' +
+                   g.luc.slice(0, 10) + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      if (bao) bao.textContent = 'Đã tải tệp ý kiến (' + g.muc.length +
+        ' việc). Gửi tệp đó cho Giám đốc.';
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(json).then(function () {
+        if (bao) bao.textContent = 'Đã chép ' + g.muc.length +
+          ' ý kiến vào bộ nhớ tạm. Dán vào tin nhắn gửi Giám đốc.';
+      }, function () {
+        if (bao) bao.textContent = 'Trình duyệt không cho chép tự động — bấm Tải tệp ý kiến.';
+      });
+    } else {
+      if (bao) bao.textContent = 'Trình duyệt không cho chép tự động — bấm Tải tệp ý kiến.';
     }
   });
 
@@ -1358,11 +1589,12 @@ body.chieu h1{font-size:30px}
   });
 
   docChiDao();
+  napYK();
 
   /* dạng xem đã chọn lần trước */
   var xl = null;
   try { xl = JSON.parse(localStorage.getItem(KHOA_XEM) || 'null'); } catch (e) {}
-  if (xl && ['kanban', 'dieu-hanh', 'danh-sach'].indexOf(xl.xem) >= 0) XEM = xl.xem;
+  if (xl && ['kanban', 'dieu-hanh', 'danh-sach', 'theo-doi'].indexOf(xl.xem) >= 0) XEM = xl.xem;
   Array.prototype.forEach.call(document.querySelectorAll('#nhom-xem button'), function (b) {
     if (b.getAttribute('data-xem') === XEM) b.classList.add('hoat');
     else b.classList.remove('hoat');
