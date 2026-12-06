@@ -176,6 +176,9 @@ section.lop{display:flex;flex-direction:column;gap:12px}
 .chon-toi{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;
   background:var(--nen-2);border:1px solid var(--ke);border-radius:10px}
 .chon-toi select{padding:7px 10px;border:1px solid var(--ke);border-radius:7px;font:inherit;min-width:220px}
+.chon-toi input[type=password]{padding:7px 10px;border:1px solid var(--ke);border-radius:7px;
+  font:inherit;min-width:180px}
+.bao-dn{font-size:12.5px}
 .the-td{border:1px solid var(--ke);border-radius:10px;overflow:hidden;background:#fff}
 .the-td>.dau{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;
   padding:12px 14px;background:var(--nen-2);border-bottom:1px solid var(--ke)}
@@ -331,6 +334,13 @@ section.lop{display:flex;flex-direction:column;gap:12px}
   max-width:88%;align-self:flex-start}
 .loi-td.cua-toi{align-self:flex-end;background:#eef5ef;border-color:#cfe0d4}
 .ai-td{font-size:11px;color:var(--chu-phu);margin-bottom:3px}
+.dinh-dn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px;
+  font-size:13px}
+.dinh-dn input[type=password]{flex:1;min-width:140px;padding:6px 8px;
+  border:1px solid var(--vien);border-radius:6px;font:inherit}
+.ten-toi{font-weight:600;color:var(--chinh-dam)}
+.chi-xem-td{padding:9px 11px;border-radius:8px;background:#f6f2ea;
+  border:1px solid var(--vien);font-size:12.5px;color:var(--chu-phu);line-height:1.5}
 .noi-td{font-size:14px;white-space:pre-wrap;word-break:break-word}
 .trong-td{color:var(--chu-phu);font-size:13px;text-align:center;padding:16px 0}
 .goc-td{padding:12px 20px 16px;border-top:1px solid var(--ke);display:flex;
@@ -541,9 +551,12 @@ body.chieu h1{font-size:30px}
       <div class="goc-td">
         <div class="nhac-td">Cả phòng đọc được luồng này. <b>Không ghi tên khách hàng,
           số CCCD, số giấy chứng nhận hay số tài khoản.</b> Trang không có đăng nhập nên
-          tên người nói là tự khai — luồng này không dùng làm căn cứ chấm khoán.</div>
+          Luồng này không dùng làm căn cứ chấm khoán — việc chấm khoán ở app KPI.</div>
         <div id="td-ai"></div>
-        <textarea id="td-o" rows="2" placeholder="Gõ lời trao đổi rồi bấm Gửi…"></textarea>
+        <div id="td-nhap">
+          <textarea id="td-o" rows="2" placeholder="Gõ lời trao đổi rồi bấm Gửi…"></textarea>
+        </div>
+        <div class="chi-xem-td" id="td-chi-xem" style="display:none"></div>
         <div class="hang-td">
           <span id="td-bao"></span>
           <button type="button" class="nut-nhe" id="nut-td-lam-moi">Làm mới</button>
@@ -594,6 +607,7 @@ body.chieu h1{font-size:30px}
   var KHOA_XEM = 'bangviec.pgdyenhoa.xem';
   var KHOA_CD = 'bangviec.pgdyenhoa.chidao';
   var KHOA_TOI = 'bangviec.pgdyenhoa.toila';
+  var KHOA_MA = 'bangviec.pgdyenhoa.macanhan';
   var KHOA_BTD = 'bangviec.pgdyenhoa.baotiendo';
   var KHOA_YK = 'bangviec.pgdyenhoa.ykien';
   var SAP_NGAY = 3;   /* "sắp đến hạn" = còn tối đa bấy nhiêu ngày (theo mẫu) */
@@ -603,6 +617,9 @@ body.chieu h1{font-size:30px}
   var dangChieu = false, hcChuyen = null, hcTai = null, theHienTai = 'viec';
   var XEM = 'kanban', LOC_NGUOI = null, LOC_TT = 'tat-ca', THU_GON = {};
   var TOI_LA = '', YK_NHAP = {};   /* ý kiến đang gõ, lưu trên máy người xem */
+  /* Mã cá nhân: anh Dũng quyết 07/12/2026 — user của ai người đó mới trao đổi.
+     Mã nhớ trên chính máy này; bấm Đóng bảng là xóa, vì máy phòng họp dùng chung. */
+  var MA_CA_NHAN = '';
   var BTD_NHAP = {};               /* báo tiến độ cán bộ đang gõ, cũng lưu trên máy họ */
 
   /* Nhãn kỳ phải báo tiến độ — khớp quan-tri.html */
@@ -1254,15 +1271,32 @@ body.chieu h1{font-size:30px}
 
   /* Ô "Tôi là", dùng chung cho hai chế độ xem cá nhân */
   function oToiLa(ds, nhac) {
+    /* Đã nhập mã cá nhân thì tên khóa luôn, không chọn tên người khác được nữa —
+       cùng một luật với hộp trao đổi, để hai chỗ không nói hai đằng. */
+    if (daNhanDien()) {
+      return '<div class="chon-toi"><b>Tôi là</b> <span class="ten-toi">' + hoa(TOI_LA) +
+        '</span><button type="button" class="nut-nhe" id="nut-doi-nguoi-xem">Đổi người' +
+        '</button><span class="nhac-yk">Đã nhận diện bằng mã cá nhân — không chọn tên ' +
+        'người khác được.</span></div>';
+    }
     var ten = ds.slice();
     if (TOI_LA && ten.indexOf(TOI_LA) < 0) ten.push(TOI_LA);
-    return '<div class="chon-toi"><b>Tôi là</b>' +
+    var o = '<div class="chon-toi"><b>Tôi là</b>' +
       '<select id="chon-toi-la"><option value="">— chọn tên —</option>' +
       ten.map(function (n) {
         return '<option value="' + hoa(n) + '"' + (n === TOI_LA ? ' selected' : '') +
                '>' + hoa(n) + '</option>';
-      }).join('') + '</select>' +
-      '<span class="nhac-yk">' + nhac + '</span></div>';
+      }).join('') + '</select>';
+    /* Chọn tên rồi thì mở ô mã ngay tại đây: gửi báo tiến độ không phải mò vào hộp
+       Trao đổi của một đầu việc nào đó chỉ để nhập mã. Cùng một đường nhận diện. */
+    if (TOI_LA && coDiemNhan()) {
+      o += '<input type="password" id="xem-ma" placeholder="Mã cá nhân được cấp" ' +
+        'autocomplete="off"><button type="button" class="nut-nhe" id="nut-xac-nhan-xem">' +
+        'Xác nhận</button><span class="bao-dn" id="bao-dn-xem"></span>';
+      nhac = 'Nhập <b>mã cá nhân</b> mới gửi được báo cáo và trao đổi. Chưa nhập thì ' +
+             'vẫn xem được, và vẫn dùng được nút Tải tệp. Chưa có mã thì hỏi Giám đốc.';
+    }
+    return o + '<span class="nhac-yk">' + nhac + '</span></div>';
   }
 
   /* Phần cố định của một thẻ phiếu: dòng meta, phải nộp, chế tài, hai luồng đã xuất bản */
@@ -1505,6 +1539,7 @@ body.chieu h1{font-size:30px}
     try { BTD_NHAP = JSON.parse(localStorage.getItem(KHOA_BTD) || '{}') || {}; }
     catch (e) { BTD_NHAP = {}; }
     try { TOI_LA = localStorage.getItem(KHOA_TOI) || ''; } catch (e) { TOI_LA = ''; }
+    try { MA_CA_NHAN = localStorage.getItem(KHOA_MA) || ''; } catch (e) { MA_CA_NHAN = ''; }
   }
   function luuBTD() {
     try { localStorage.setItem(KHOA_BTD, JSON.stringify(BTD_NHAP)); } catch (e) {}
@@ -1524,11 +1559,42 @@ body.chieu h1{font-size:30px}
       var nd = String(b.noi_dung || '').trim(), pt = String(b.phan_tram || '').trim();
       if (nd || pt) muc.push({ viec: v.viec, phan_tram: pt, noi_dung: nd });
     });
-    return { loai: 'bao-viec', nguoi: TOI_LA, luc: lucNay(), muc: muc };
+    return { loai: 'bao-viec', nguoi: TOI_LA, ma_ca_nhan: MA_CA_NHAN, luc: lucNay(), muc: muc };
   }
   function luuYK() {
     try { localStorage.setItem(KHOA_YK, JSON.stringify(YK_NHAP)); } catch (e) {}
   }
+  /* Đã nhận diện = có cả tên lẫn mã, và mã đã được điểm nhận nhận. */
+  function daNhanDien() { return !!(TOI_LA && MA_CA_NHAN); }
+
+  function luuMaCaNhan() {
+    try {
+      if (MA_CA_NHAN) localStorage.setItem(KHOA_MA, MA_CA_NHAN);
+      else localStorage.removeItem(KHOA_MA);
+    } catch (e) {}
+  }
+
+  function boNhanDien() {
+    MA_CA_NHAN = ''; TOI_LA = '';
+    try { localStorage.removeItem(KHOA_MA); localStorage.removeItem(KHOA_TOI); } catch (e) {}
+  }
+
+  /* Ai được gửi lời ở một đầu việc: người thực hiện, người theo dõi, người giao.
+     Trang dùng danh sách này để ẩn ô nhập cho gọn mắt — CÒN CHẶN THẬT thì điểm
+     nhận chặn, vì trang là tệp tĩnh, ai mở công cụ trình duyệt cũng sửa được. */
+  function aiNoiDuoc(v) {
+    var ra = [];
+    ['nguoi', 'nguoi_theo_doi', 'nguoi_giao'].forEach(function (k) {
+      var n = String((v && v[k]) || '').trim();
+      if (n && ra.indexOf(n) < 0) ra.push(n);
+    });
+    return ra;
+  }
+
+  function toiNoiDuoc(v) {
+    return daNhanDien() && aiNoiDuoc(v).indexOf(TOI_LA) >= 0;
+  }
+
   function luuToiLa() {
     try { localStorage.setItem(KHOA_TOI, TOI_LA); } catch (e) {}
   }
@@ -1552,6 +1618,7 @@ body.chieu h1{font-size:30px}
     return {
       loai: 'y-kien',
       nguoi: TOI_LA,
+      ma_ca_nhan: MA_CA_NHAN,
       luc: lucNay(),
       muc: muc
     };
@@ -1707,6 +1774,9 @@ body.chieu h1{font-size:30px}
     dongTD();
     if (TD_NHIP) { clearInterval(TD_NHIP); TD_NHIP = null; }
     TD_DEM = {}; TD_LUONG = {}; TD_MOC = '';
+    /* Xóa cả mã cá nhân: máy phòng họp dùng chung, để lại mã là người sau nói
+       thay được tên người trước — đúng cái luật này sinh ra để chặn. */
+    boNhanDien();
     $('#mk').value = '';
     $('#nho').checked = false;
     $('#bang').style.display = 'none';
@@ -1739,12 +1809,20 @@ body.chieu h1{font-size:30px}
     if (document.hidden || !DL || !coDiemNhan()) return;
     hoiTraoDoi(TD_MA && !TD_LUONG[TD_MA] ? [TD_MA] : []);
   });
-  $('#td-ai').addEventListener('change', function (e) {
-    if (e.target && e.target.id === 'td-toi-la') {
-      TOI_LA = e.target.value;
-      luuToiLa();
-      veLuongTD();          /* vẽ lại để lời của mình nằm đúng bên phải */
+  /* Chọn tên KHÔNG còn tự nó đặt danh tính nữa — phải qua nút Xác nhận kèm mã. */
+  $('#td-ai').addEventListener('click', function (e) {
+    var id = e.target && e.target.id;
+    if (id === 'nut-xac-nhan-dn') { xacNhanDanhTinh(); return; }
+    if (id === 'nut-doi-nguoi') {
+      boNhanDien();
       baoTD('');
+      veAiTD(); veOnhapTD(); veLuongTD(); veXem();
+      var o = $('#td-ma'); if (o) o.focus();
+    }
+  });
+  $('#td-ai').addEventListener('keydown', function (e) {
+    if (e.target && e.target.id === 'td-ma' && e.key === 'Enter') {
+      e.preventDefault(); xacNhanDanhTinh();
     }
   });
   /* Ctrl+Enter gửi; Enter một mình vẫn xuống dòng, vì trao đổi công việc
@@ -1972,15 +2050,87 @@ body.chieu h1{font-size:30px}
     return ra.sort(function (a, b) { return a.localeCompare(b, 'vi'); });
   }
 
+  /* Hai cảnh của dòng "Tôi là":
+       chưa nhận diện -> chọn tên + gõ mã cá nhân + bấm Xác nhận;
+       đã nhận diện   -> hiện tên, kèm nút Đổi người cho máy dùng chung.
+     Tên KHÔNG còn chọn tự do được nữa: đó là cả điểm của việc này. */
   function veAiTD() {
+    var o = $('#td-ai');
+    if (daNhanDien()) {
+      o.innerHTML = '<div class="dinh-dn"><span>Tôi là <span class="ten-toi">' +
+        hoa(TOI_LA) + '</span></span>' +
+        '<button type="button" class="nut-nhe" id="nut-doi-nguoi">Đổi người</button></div>';
+      return;
+    }
     var ten = dsNguoiNoi();
-    if (TOI_LA && ten.indexOf(TOI_LA) < 0) ten.push(TOI_LA);
-    $('#td-ai').innerHTML = '<label class="ai-chon"><b>Tôi là</b>' +
+    o.innerHTML = '<div class="dinh-dn"><b>Tôi là</b>' +
       '<select id="td-toi-la"><option value="">— chọn tên —</option>' +
       ten.map(function (n) {
-        return '<option value="' + hoa(n) + '"' + (n === TOI_LA ? ' selected' : '') +
-               '>' + hoa(n) + '</option>';
-      }).join('') + '</select></label>';
+        return '<option value="' + hoa(n) + '">' + hoa(n) + '</option>';
+      }).join('') + '</select>' +
+      '<input type="password" id="td-ma" placeholder="Mã cá nhân được cấp" autocomplete="off">' +
+      '<button type="button" class="nut-chinh" id="nut-xac-nhan-dn">Xác nhận</button></div>';
+  }
+
+  /* Ô nhập chỉ hiện khi vừa nhận diện xong vừa có phần ở đầu việc này. */
+  function veOnhapTD() {
+    var v = timViec(TD_MA), nhap = $('#td-nhap'), note = $('#td-chi-xem'),
+        gui = $('#nut-td-gui');
+    var cho;
+    if (!daNhanDien()) {
+      cho = 'Chọn tên và nhập <b>mã cá nhân</b> ở trên để gửi lời. Chưa nhập thì vẫn ' +
+            'đọc được luồng. Chưa có mã thì hỏi Giám đốc.';
+    } else if (v && !toiNoiDuoc(v)) {
+      var ds = aiNoiDuoc(v);
+      cho = 'Đầu việc này không có phần của ' + hoa(TOI_LA) + ' nên chỉ đọc được. ' +
+            'Người gửi lời được: <b>' + (ds.length ? hoa(ds.join(' · ')) : 'chưa ghi ai') +
+            '</b>.';
+    }
+    if (cho) {
+      nhap.style.display = 'none'; gui.style.display = 'none';
+      note.style.display = ''; note.innerHTML = cho;
+    } else {
+      nhap.style.display = ''; gui.style.display = '';
+      note.style.display = 'none'; note.innerHTML = '';
+    }
+  }
+
+  /* Thử mã ngay lúc gõ, không đợi đến khi gửi lời: sai mã thì biết liền. */
+  /* MỘT đường nhận diện cho cả hộp Trao đổi và ô "Tôi là" của chế độ xem. Hai chỗ
+     gọi cùng hàm này để không bao giờ kiểm hai kiểu, và để mã nhập ở chỗ nào cũng
+     dùng được ở chỗ kia. Chỉ ghi nhớ khi điểm nhận đã nhận mã. */
+  function nhanDien(ten, ma, nut, noi) {
+    if (!ten) { noi('Chưa chọn tên.', '#8A2017'); return; }
+    if (!ma) { noi('Chưa nhập mã cá nhân.', '#8A2017'); return; }
+    var chu = nut ? nut.textContent : '';
+    if (nut) { nut.disabled = true; nut.textContent = 'Đang kiểm…'; }
+    noi('Đang kiểm mã…');
+    goiDiemNhan({ loai: 'ai', nguoi: ten, ma_ca_nhan: ma })
+      .then(function () {
+        TOI_LA = ten; MA_CA_NHAN = ma;
+        luuToiLa(); luuMaCaNhan();
+        noi('');
+        if (TD_MA) { veAiTD(); veOnhapTD(); veLuongTD(); }
+        veXem();
+      })
+      .catch(function (e) {
+        if (nut) { nut.disabled = false; nut.textContent = chu; }
+        noi('Chưa nhận được: ' + (e && e.message ? e.message : 'lỗi mạng'), '#8A2017');
+      });
+  }
+
+  function xacNhanDanhTinh() {
+    var sel = $('#td-toi-la'), o = $('#td-ma');
+    nhanDien(sel ? sel.value : '', o ? (o.value || '').trim() : '',
+             $('#nut-xac-nhan-dn'), baoTD);
+  }
+
+  /* Bản trong chế độ xem — cùng hàm trên, chỉ khác ô và chỗ báo lỗi. */
+  function xacNhanDanhTinhXem() {
+    var sel = $('#chon-toi-la'), o = $('#xem-ma'), b = $('#bao-dn-xem');
+    nhanDien(sel ? sel.value : TOI_LA, o ? (o.value || '').trim() : '',
+             $('#nut-xac-nhan-xem'),
+             function (t, mau) { if (b) { b.textContent = t; b.style.color = mau || ''; } });
   }
 
   function veLuongTD(nhac) {
@@ -2014,6 +2164,7 @@ body.chieu h1{font-size:30px}
     $('#td-ten-viec').textContent = v ? (v.viec || '') : '';
     $('#phu-td').classList.add('hien');
     veAiTD();
+    veOnhapTD();
     baoTD('');
     veLuongTD('Đang lấy luồng trao đổi…');
     hoiTraoDoi([ma]);
@@ -2030,11 +2181,11 @@ body.chieu h1{font-size:30px}
 
   function guiLoiTD() {
     var o = $('#td-o'), loi = (o.value || '').trim(), nut = $('#nut-td-gui');
-    if (!TOI_LA) { baoTD('Chưa chọn tên ở ô “Tôi là”.', '#8A2017'); return; }
+    if (!daNhanDien()) { baoTD('Chưa nhập mã cá nhân.', '#8A2017'); return; }
     if (!loi) { baoTD('Chưa gõ gì.', '#8A2017'); return; }
     nut.disabled = true; nut.textContent = 'Đang gửi…';
     baoTD('Đang gửi…');
-    goiDiemNhan({ loai: 'noi', ma: TD_MA, nguoi: TOI_LA, noi_dung: loi })
+    goiDiemNhan({ loai: 'noi', ma: TD_MA, nguoi: TOI_LA, ma_ca_nhan: MA_CA_NHAN, noi_dung: loi })
       .then(function () {
         nut.disabled = false; nut.textContent = 'Gửi';
         o.value = '';                 /* chỉ xóa ô khi điểm nhận đã nhận thật */
@@ -2066,7 +2217,7 @@ body.chieu h1{font-size:30px}
   function batTraoDoi() {
     if (!coDiemNhan()) { nhipTD(); return; }
     veDemTD();
-    if (TD_MA) veLuongTD();
+    if (TD_MA) { veAiTD(); veOnhapTD(); veLuongTD(); }
     hoiTraoDoi(TD_MA && !TD_LUONG[TD_MA] ? [TD_MA] : []);
     nhipTD();
   }
@@ -2080,11 +2231,18 @@ body.chieu h1{font-size:30px}
     function noi(t, mau) { if (bao) { bao.textContent = t; bao.style.color = mau || ''; } }
     if (!g.nguoi) { noi('Chưa chọn tên ở ô “Tôi là”.'); return; }
     if (!g.muc.length) { noi('Chưa gõ ' + chu + ' nào.'); return; }
+    /* Điểm nhận kiểm mã cá nhân ở MỌI gói, kể cả báo tiến độ và ý kiến. Nói trước cho
+       rõ, đừng để nó trả về "Chưa nhập mã cá nhân" rồi người đọc không biết nhập ở đâu. */
+    if (!g.ma_ca_nhan) {
+      noi('Chưa nhập mã cá nhân — nhập ở ô “Tôi là” ngay đầu trang, hoặc bấm Tải tệp ' +
+          chu + ' rồi gửi Giám đốc qua Zalo.', '#8A2017');
+      return;
+    }
     var d = DL.diem_nhan || {};
     if (nut) { nut.disabled = true; nut.textContent = 'Đang gửi…'; }
     noi('Đang gửi ' + g.muc.length + ' ' + chu + '…');
     var goi = { bi_mat: String(d.bi_mat || ''), loai: g.loai, nguoi: g.nguoi,
-                luc: g.luc, muc: g.muc };
+                ma_ca_nhan: String(g.ma_ca_nhan || ''), luc: g.luc, muc: g.muc };
     function xong() { if (nut) { nut.disabled = false; nut.textContent = 'Gửi cho Giám đốc'; } }
     fetch(String(d.url), { method: 'POST',
                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -2154,6 +2312,8 @@ body.chieu h1{font-size:30px}
     /* closest: bấm trúng con số trong nút cũng phải mở được luồng */
     var nut = (e.target && e.target.closest) ? e.target.closest('[data-td]') : null;
     if (nut) { moTD(nut.getAttribute('data-td')); return; }
+    if (id === 'nut-xac-nhan-xem') { xacNhanDanhTinhXem(); return; }
+    if (id === 'nut-doi-nguoi-xem') { boNhanDien(); if (TD_MA) { veAiTD(); veOnhapTD(); } veXem(); return; }
     if (id === 'nut-gui-btd') { guiLen(goiBTD(), $('#bao-btd'), 'báo cáo', e.target); return; }
     if (id === 'nut-gui-yk') { guiLen(goiYK(), $('#bao-yk'), 'ý kiến', e.target); return; }
     if (id === 'nut-chep-btd' || id === 'nut-tai-btd') {
@@ -2162,6 +2322,14 @@ body.chieu h1{font-size:30px}
     }
     if (id === 'nut-chep-yk' || id === 'nut-tai-yk') {
       guiGoi(goiYK(), $('#bao-yk'), id === 'nut-tai-yk', 'y-kien', 'ý kiến');
+    }
+  });
+
+  /* Enter trong ô mã = bấm Xác nhận — gõ xong 12 ký tự thì không phải rời tay. */
+  $('#than-xem').addEventListener('keydown', function (e) {
+    if (e.target && e.target.id === 'xem-ma' && e.key === 'Enter') {
+      e.preventDefault();
+      xacNhanDanhTinhXem();
     }
   });
 
