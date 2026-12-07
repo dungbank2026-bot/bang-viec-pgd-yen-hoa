@@ -120,7 +120,7 @@
           return moPhan(tuB64(nho.khoa), goi.phan[g.vai]).then(function (noi) {
             return {
               vai: g.vai, ten: String(nho.ten || ''), noi_dung: noi,
-              mat_khau: matKhau
+              mk_dung: matKhau
             };
           });
         });
@@ -148,7 +148,7 @@
         return bocMot(user, hoa, goi);
       })
       .then(function (r) {
-        return theDiemNhan(user, r.mat_khau).then(function (the) {
+        return theDiemNhan(user, r.mk_dung).then(function (the) {
           return { vai: r.vai, ten: r.ten, noi_dung: r.noi_dung, the: the };
         });
       });
